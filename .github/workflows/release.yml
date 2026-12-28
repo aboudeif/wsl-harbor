@@ -91,17 +91,17 @@ jobs:
       - name: Collect installers
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dist | Out-Null
+          New-Item -ItemType Directory -Force release-dist | Out-Null
           $bundle = "src-tauri/target/${{ matrix.target }}/release/bundle"
           Get-ChildItem "$bundle/nsis/*.exe", "$bundle/msi/*.msi" | ForEach-Object {
-            Copy-Item $_.FullName "dist/"
+            Copy-Item $_.FullName ("release-dist/" + ($_.Name -replace " ","."))
           }
-          Get-ChildItem dist
-          if ((Get-ChildItem dist).Count -lt 2) { throw "Expected NSIS .exe and MSI installers" }
+          Get-ChildItem release-dist
+          if ((Get-ChildItem release-dist).Count -lt 2) { throw "Expected NSIS .exe and MSI installers" }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: installers-${{ matrix.arch }}
-          path: dist/*
+          path: release-dist/*
           if-no-files-found: error
           retention-days: 14
 
@@ -119,7 +119,7 @@ jobs:
         working-directory: dist
         run: |
           ls -la
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          find . -maxdepth 1 -type f \( -name '*.exe' -o -name '*.msi' \) -printf '%f\0' | sort -z | xargs -0 sha256sum > SHA256SUMS
           cat SHA256SUMS
       - name: Create or update GitHub release
         env:
@@ -128,7 +128,7 @@ jobs:
         run: |
           notes="WSL Harbor $TAG - Windows x64 and ARM64 installers (NSIS .exe and MSI), unsigned: SmartScreen may warn on first run. Verify downloads against SHA256SUMS. WSL Harbor is a GPL-3.0 fork of WSL UI by Octasoft Ltd; not affiliated with or endorsed by Octasoft Ltd (see NOTICE/TRADEMARK)."
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$TAG" dist/*.exe dist/*.msi dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "WSL Harbor $TAG" --notes "$notes"
+            gh release create "$TAG" dist/*.exe dist/*.msi dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "WSL Harbor $TAG" --notes "$notes"
           fi
