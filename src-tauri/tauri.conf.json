@@ -52,7 +52,8 @@
         "installMode": "currentUser",
         "sidebarImage": "icons/sidebar.bmp",
         "headerImage": "icons/header.bmp",
-        "installerIcon": "icons/icon.ico"
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "windows/installer-hooks.nsh"
       },
       "wix": {
         "bannerPath": "icons/wix-banner.bmp",
