@@ -74,13 +74,17 @@ v1.0.1 x64 NSIS installer that was blocked by Defender:
 - `WSL.Harbor_1.0.1_x64-setup.exe`
   SHA-256: `bd0f10162045b54a800ba9b8b5aa61a9d83937fc4545bf558bea2b96b4f2da73`
 
-v1.0.2 installers (filled in from the published `SHA256SUMS` after the
-v1.0.2 release build):
+v1.0.2 installers (from the published `SHA256SUMS` of the v1.0.2
+release, verified by re-downloading and hashing each file):
 
-- `WSL.Harbor_1.0.2_x64-setup.exe` SHA-256: `<TO_FILL_AFTER_BUILD>`
-- `WSL.Harbor_1.0.2_x64_en-US.msi` SHA-256: `<TO_FILL_AFTER_BUILD>`
-- `WSL.Harbor_1.0.2_arm64-setup.exe` SHA-256: `<TO_FILL_AFTER_BUILD>`
-- `WSL.Harbor_1.0.2_arm64_en-US.msi` SHA-256: `<TO_FILL_AFTER_BUILD>`
+- `WSL.Harbor_1.0.2_x64-setup.exe`
+  SHA-256: `7ada76e33fc59a298afd55772b6281a8aed7c8ebb5b334bc1a76a32f41eb7936`
+- `WSL.Harbor_1.0.2_x64_en-US.msi`
+  SHA-256: `bc1665ef17687c2e2d801201fd668593a0ab0b22bc68b8a1525c31f1a2a22888`
+- `WSL.Harbor_1.0.2_arm64-setup.exe`
+  SHA-256: `31eaa8a6db98eda23996283aaa4468d38eb4b824cf05c2f95dd6d6a1fee2f0b3`
+- `WSL.Harbor_1.0.2_arm64_en-US.msi`
+  SHA-256: `bc486ad8a84c9965515ae3bd55baead03a8767bf185960eac12768d10cf4b72d`
 
 ## Ready-made notes text (copy/paste, fill the two placeholders)
 
