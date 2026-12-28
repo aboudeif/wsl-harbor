@@ -98,15 +98,43 @@ language.
 
 ## Download
 
-Latest release: **v1.0.1** - Windows x64 and ARM64 installers (NSIS `.exe`
+Latest release: **v1.0.2** - Windows x64 and ARM64 installers (NSIS `.exe`
 and MSI) plus `SHA256SUMS` on the
 [GitHub Releases](https://github.com/aboudeif/wsl-harbor/releases) page.
 
-- Windows x64 (most PCs): [WSL.Harbor_1.0.1_x64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.1/WSL.Harbor_1.0.1_x64-setup.exe)
-- Windows ARM64: [WSL.Harbor_1.0.1_arm64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.1/WSL.Harbor_1.0.1_arm64-setup.exe)
+- Windows x64 (most PCs), NSIS: [WSL.Harbor_1.0.2_x64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_x64-setup.exe)
+- Windows x64 (most PCs), MSI: [WSL.Harbor_1.0.2_x64_en-US.msi](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_x64_en-US.msi)
+- Windows ARM64, NSIS: [WSL.Harbor_1.0.2_arm64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_arm64-setup.exe)
+- Windows ARM64, MSI: [WSL.Harbor_1.0.2_arm64_en-US.msi](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_arm64_en-US.msi)
+- Checksums: [SHA256SUMS](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/SHA256SUMS)
 
-Installers are unsigned, so Windows SmartScreen may warn on first run;
-verify the download against `SHA256SUMS` before installing.
+### Windows Defender / SmartScreen warnings (please read)
+
+The installers are **unsigned** for now (free open-source code signing via
+SignPath Foundation is being applied for - see
+[docs/CODE_SIGNING.md](docs/CODE_SIGNING.md)), so Windows SmartScreen may
+warn on first run, and Microsoft Defender has flagged the v1.0.1 x64 NSIS
+installer as a suspected trojan. We believe that is a false positive on a
+new unsigned binary, but do not take our word for it - verify first:
+
+1. Download only from the GitHub Releases page above, and download
+   `SHA256SUMS` from the same release.
+2. Verify the installer's SHA-256 matches `SHA256SUMS` before running it,
+   for example in PowerShell:
+   `Get-FileHash .\WSL.Harbor_1.0.2_x64-setup.exe -Algorithm SHA256`
+   If the hash does **not** match, delete the file and do not install it.
+3. If Defender blocks the NSIS `.exe`, try the **MSI installer** for your
+   architecture instead (links above) - it is a different binary and may
+   not be flagged. Verify its hash the same way.
+4. Only if the SHA-256 matches `SHA256SUMS` exactly and you downloaded
+   from this repository may you restore/allow the file from
+   **Windows Security -> Virus & threat protection -> Protection
+   history**. Please also report the exact detection name shown there
+   (it looks like `Trojan:Win32/...`) in an issue, so we can submit it to
+   Microsoft as a false positive - see
+   [docs/microsoft-false-positive-submission.md](docs/microsoft-false-positive-submission.md).
+5. **Never disable Microsoft Defender, and never add Defender exclusions,
+   to install WSL Harbor.** No legitimate installer needs that.
 
 ## Build from source
 
@@ -128,6 +156,7 @@ npm run tauri dev
 - [Privacy Policy](docs/PRIVACY.md) - no telemetry, no accounts
 - [Contributing](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
+- [Code Signing Policy](docs/CODE_SIGNING.md)
 - [Changelog](CHANGELOG.md) - includes pre-fork upstream history
 - [Credits](CREDITS.md) / [NOTICE](NOTICE) / [TRADEMARK](TRADEMARK)
 

@@ -1,7 +1,10 @@
 [package]
 name = "wsl-harbor"
-version = "1.0.1"
+version = "1.0.2"
 description = "WSL Harbor: manage WSL distributions, apps, files and cleanup"
+authors = ["Abdullah (aboudeif)"]
+homepage = "https://github.com/aboudeif/wsl-harbor"
+repository = "https://github.com/aboudeif/wsl-harbor"
 license = "GPL-3.0-only"
 edition = "2021"
 

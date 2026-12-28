@@ -1,5 +1,30 @@
 # Changelog
 
+## WSL Harbor 1.0.2 (2026-12-28)
+
+- **Windows Defender false-positive response.** Defender blocked the
+  v1.0.1 x64 NSIS installer as a suspected trojan. The installers are
+  unsigned, which makes heuristic false positives on a brand-new binary
+  likely; the source is public and releases are built by GitHub Actions
+  with published `SHA256SUMS`.
+  - Installer/bundle metadata is now set explicitly (publisher,
+    copyright, short and long description, homepage, license) in
+    `src-tauri/tauri.conf.json`, with matching Cargo package metadata, so
+    Windows and security tools see a properly identified product.
+  - README now documents honest Defender/SmartScreen guidance: verify
+    SHA-256 against `SHA256SUMS`, use the MSI installer as an alternative,
+    restore from Protection history only if the checksum matches, and
+    never disable Defender.
+  - New `docs/CODE_SIGNING.md`: code signing policy (roles, privacy) and
+    the maintainer's step-by-step SignPath Foundation free open-source
+    signing application, including declaring the WSL UI fork honestly.
+  - New `docs/microsoft-false-positive-submission.md`: ready-to-send
+    Microsoft false-positive submission text with the v1.0.1 hash and
+    v1.0.2 hashes; the exact detection name (`Trojan:Win32/...`) must be
+    copied from Defender Protection history on the affected machine.
+  - Note: v1.0.2 is still unsigned, so SmartScreen/Defender may still
+    warn until code signing is granted or Microsoft clears the files.
+
 ## WSL Harbor 1.0.1 (2026-12-28)
 
 - **Fix: Harbor agent install failed with "bundled agent ... not found".**

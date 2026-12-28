@@ -3,6 +3,9 @@ name = "wsl-core"
 version = "0.21.0"
 edition = "2021"
 description = "Core WSL management logic - parsing and types"
+authors = ["Abdullah (aboudeif)"]
+homepage = "https://github.com/aboudeif/wsl-harbor"
+repository = "https://github.com/aboudeif/wsl-harbor"
 license = "GPL-3.0-only"
 
 [dependencies]

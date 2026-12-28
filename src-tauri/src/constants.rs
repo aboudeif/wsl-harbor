@@ -29,7 +29,7 @@ pub const CONFIG_FILE_ACTIONS: &str = "custom-actions.json";
 /// with `agent_incompatible` and must be updated via harbor_agent_install.
 pub const HARBOR_AGENT_PROTOCOL: u64 = 1;
 /// Agent version bundled with this release.
-pub const HARBOR_AGENT_VERSION: &str = "1.0.1";
+pub const HARBOR_AGENT_VERSION: &str = "1.0.2";
 /// Where the agent lives inside a distro, relative to the user's $HOME.
 /// Expanded by a fixed in-distro shell snippet; never interpolated with
 /// user input.

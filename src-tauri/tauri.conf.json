@@ -58,7 +58,15 @@
         "bannerPath": "icons/wix-banner.bmp",
         "dialogImagePath": "icons/wix-dialog.bmp"
       }
-    }
+    },
+    "publisher": "Abdullah (aboudeif)",
+    "copyright": "Copyright (C) 2026 Abdullah (aboudeif) and WSL Harbor contributors; original WSL UI code Copyright (C) Octasoft Ltd and contributors",
+    "category": "Utility",
+    "shortDescription": "Manage Windows Subsystem for Linux (WSL) distributions, apps and files",
+    "longDescription": "WSL Harbor is a free and open-source desktop application for managing Windows Subsystem for Linux (WSL) distributions: dashboard, install, backup/restore, clone, settings, themes, system tray and disk mounting, plus the Harbor page for managing apps, files, cleanup, users and monitoring inside a distribution through a small in-distro agent that opens no network ports. WSL Harbor is a fork of WSL UI by Octasoft Ltd, distributed under GPL-3.0-only, with no telemetry and no accounts. Not affiliated with or endorsed by Octasoft Ltd.",
+    "homepage": "https://github.com/aboudeif/wsl-harbor",
+    "license": "GPL-3.0-only",
+    "licenseFile": "../LICENSE"
   },
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
