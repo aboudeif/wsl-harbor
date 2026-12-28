@@ -1,2 +1,153 @@
-# wsl-harbor
-WSL Harbor — manage WSL distributions, apps and files with the mouse, in Arabic and English. Fork of WSL UI (GPL-3.0).
+# WSL Harbor
+
+A lightweight desktop application to manage Windows Subsystem for Linux (WSL)
+distributions - dashboard, install, backup/restore, clone, settings, themes,
+system tray and disk mounting.
+
+Built with [Tauri](https://tauri.app/) (Rust) and [React](https://react.dev/)
+(TypeScript). Maintained by **Abdullah ([@aboudeif](https://github.com/aboudeif))**.
+
+![WSL Harbor distribution list](docs/screenshots/main-distro-list.png)
+
+*Screenshot: demo/mock data only - not a real machine. The interface is
+inherited from the upstream project (see Attribution below); a fresh
+screenshot from the current WSL Harbor build will replace it.*
+
+## Attribution - based on WSL UI
+
+WSL Harbor is a **fork of [WSL UI](https://github.com/octasoft-ltd/wsl-ui)
+v0.21.0 by [Octasoft Ltd](https://www.octasoft.co.uk)**, used under the GNU
+General Public License v3.0. All original copyrights and author rights of
+Octasoft Ltd and the WSL UI contributors are preserved; see
+[NOTICE](NOTICE), [CREDITS.md](CREDITS.md) and [LICENSE](LICENSE).
+
+WSL Harbor is **not affiliated with, sponsored by, or endorsed by Octasoft
+Ltd**, and Octasoft Ltd is not responsible for this fork or its releases.
+"WSL UI" and "Octasoft" are trademarks of Octasoft Ltd - see
+[TRADEMARK](TRADEMARK). Please report WSL Harbor issues in this repository,
+not upstream.
+
+## What changed in this fork
+
+- Renamed to **WSL Harbor** (package `wsl-harbor`, version reset to 1.0.0)
+  with a new harbor/anchor icon; all Octasoft branding assets removed, as
+  required by the upstream trademark policy.
+- **Telemetry removed completely**: the optional Aptabase analytics
+  integration, its opt-in dialog, settings tab and strings are deleted.
+  WSL Harbor collects no analytics.
+- **No upstream update channel**: no update checks against Octasoft
+  infrastructure; releases are published only from this repository.
+- Microsoft Store / MSIX packaging and the upstream release-please pipeline
+  removed; releases are Windows NSIS/MSI installers (x64 + ARM64) with
+  `SHA256SUMS`, built by GitHub Actions on version tags.
+- Documentation, privacy policy, security policy and issue templates
+  re-pointed to this repository.
+
+Everything else - features, translations and behaviour - is inherited from
+WSL UI v0.21.0 unless noted in [CHANGELOG.md](CHANGELOG.md).
+
+## Harbor (new in this fork)
+
+Beyond managing distributions themselves, the **Harbor** page manages what
+is *inside* a distribution: apps/packages (apt, dnf, pacman, zypper, apk,
+snap, flatpak — preview before install/remove/update, essential packages
+protected), a file browser (copy/move/rename/compress, trash with undo,
+duplicates, preview/edit, drag-and-drop from Windows Explorer), cleanup
+(cache/logs/temp/trash with preview, VHDX size + compact), users & groups
+(with the equivalent shell command shown before confirming), monitoring
+(processes, services, ports, startup, cron, environment) and a sanitized
+diagnostics export.
+
+Harbor works through a small helper, **harbor-agent**, that runs inside the
+distribution over stdin/stdout and opens no network ports. On first use the
+app asks before installing it (single file at
+`~/.local/share/wsl-harbor/harbor-agent`, removable from the Harbor page)
+and asks before starting a stopped distribution. System-changing actions
+always show a confirmation first; root is used only for the actions that
+need it, after that confirmation.
+
+![WSL Harbor Harbor page](docs/screenshots/harbor-demo.png)
+
+*Screenshot: demo/mock data only - not a real machine (labelled in the
+image). Captured from the current frontend with a mocked backend; see
+`scripts/demo-screenshot/`.*
+
+## Features
+
+- **Dashboard** - View all distributions with real-time status, CPU, memory, and disk usage
+- **Quick Actions** - Terminal, file explorer, IDE, restart, export, clone
+- **Install from Anywhere** - Microsoft Store, Docker/Podman images, LXC catalog, custom URLs
+- **Backup & Restore** - Export, import, and clone distributions
+- **Custom Actions** - Define reusable commands with variable substitution
+- **WSL Settings** - Edit `.wslconfig` and `wsl.conf` from a visual interface
+- **Themes** - Dark, light, and custom themes with live preview
+- **System Tray** - Minimize to tray for quick access
+- **Disk Mounting** - Mount VHD files and physical disks into WSL
+
+See the [User Guide](docs/USER-GUIDE.md) for detailed features and screenshots
+(demo data).
+
+## Language Support
+
+Inherited from upstream: English, Arabic (العربية, RTL), Chinese
+(Simplified/Traditional), French, German, Hindi, Japanese, Korean, Polish,
+Portuguese (Brazil), Russian, Spanish and Turkish. The app detects your
+system language, or you can switch manually in settings.
+[Open an issue](https://github.com/aboudeif/wsl-harbor/issues) to request a
+language.
+
+## Download
+
+> **Placeholder - v1.0.0 not published yet.** When released, Windows x64 and
+> ARM64 installers (NSIS `.exe` and MSI) plus `SHA256SUMS` will be attached
+> to the [GitHub Releases](https://github.com/aboudeif/wsl-harbor/releases)
+> page. Installers are unsigned, so Windows SmartScreen may warn on first
+> run; verify the download against `SHA256SUMS` before installing.
+
+## Build from source
+
+**Prerequisites:** [Node.js](https://nodejs.org/) 26 (Node 24 remains a tested
+fallback), [Rust](https://rustup.rs/), Windows (not WSL)
+
+```bash
+git clone https://github.com/aboudeif/wsl-harbor.git
+cd wsl-harbor
+npm install
+bash scripts/build-harbor-agent.sh   # musl agent binaries into src-tauri/resources
+npm run tauri dev
+```
+
+## Documentation
+
+- [User Guide](docs/USER-GUIDE.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Privacy Policy](docs/PRIVACY.md) - no telemetry, no accounts
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Changelog](CHANGELOG.md) - includes pre-fork upstream history
+- [Credits](CREDITS.md) / [NOTICE](NOTICE) / [TRADEMARK](TRADEMARK)
+
+## Development
+
+```
+wsl-harbor/
+├── src/                    # React frontend
+├── src-tauri/              # Rust backend (Tauri commands, WSL logic, Harbor host)
+├── crates/wsl-core/        # Shared WSL parsing library
+└── crates/harbor-agent/    # In-distro Harbor agent (JSON-lines, no ports)
+```
+
+```bash
+npm run tauri dev       # Development mode
+npm run tauri build     # Production build
+npm run test:run        # Unit tests
+npm run test:e2e:dev    # E2E tests (mock mode)
+```
+
+## License
+
+GNU General Public License v3.0 only (GPL-3.0-only) - see [LICENSE](LICENSE).
+WSL Harbor is free and open source; derivative works must remain open source
+under GPL-3.0 and provide source with any distribution. Original WSL UI code
+remains copyright Octasoft Ltd and its contributors (see [NOTICE](NOTICE));
+fork changes are copyright Abdullah (aboudeif) and contributors.

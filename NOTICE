@@ -1,0 +1,19 @@
+WSL Harbor
+Copyright (C) 2026 Abdullah (aboudeif) and WSL Harbor contributors
+
+This product is a fork of WSL UI v0.21.0:
+  WSL UI - Copyright (C) Octasoft Ltd and the WSL UI contributors
+  https://github.com/octasoft-ltd/wsl-ui
+
+WSL UI is licensed under the GNU General Public License v3.0. WSL Harbor is
+distributed under GPL-3.0-only; see the LICENSE file. All original copyright
+notices and author rights of Octasoft Ltd and the WSL UI contributors are
+preserved. Modifications in this fork (rebranding to WSL Harbor, new icon,
+telemetry and upstream update-channel removal, packaging/release changes and
+documentation updates, starting 2026-12-28) are the responsibility of the
+WSL Harbor maintainers.
+
+"WSL UI" and "Octasoft" are trademarks of Octasoft Ltd (see TRADEMARK).
+WSL Harbor is not affiliated with, sponsored by, or endorsed by Octasoft Ltd.
+
+Third-party components and distribution logos are credited in CREDITS.md.

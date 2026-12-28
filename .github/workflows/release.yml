@@ -1,0 +1,134 @@
+name: Release
+
+# Tag a release, e.g. v1.0.0, to build Windows x64 + ARM64 NSIS/MSI
+# installers and publish them with SHA256SUMS. Installers are unsigned.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build (e.g. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-agent:
+    name: Build harbor-agent (musl x86_64 + aarch64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          targets: x86_64-unknown-linux-musl,aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: crates/harbor-agent
+          key: release-agent
+          cache-on-failure: true
+      - name: Build musl agent binaries into src-tauri/resources
+        run: bash scripts/build-harbor-agent.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: harbor-agent
+          path: src-tauri/resources/harbor-agent-*-musl
+          if-no-files-found: error
+          retention-days: 14
+
+  build-windows:
+    needs: build-agent
+    name: Build Windows ${{ matrix.arch }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            arch: x64
+          - target: aarch64-pc-windows-msvc
+            arch: arm64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: |
+            src-tauri
+            crates/wsl-core
+          key: release-${{ matrix.target }}
+          cache-on-failure: true
+      # Agent binaries must be in src-tauri/resources before bundling,
+      # otherwise the installed app cannot install the agent into distros.
+      - uses: actions/download-artifact@v4
+        with:
+          name: harbor-agent
+          path: src-tauri/resources
+      - name: Verify agent binaries are bundled
+        shell: pwsh
+        run: |
+          Get-ChildItem src-tauri/resources/harbor-agent-*-musl
+          if ((Get-ChildItem src-tauri/resources/harbor-agent-*-musl).Count -lt 2) {
+            throw "Expected both harbor-agent musl binaries in src-tauri/resources"
+          }
+      - name: Build Tauri installers (NSIS + MSI)
+        run: npx tauri build --target ${{ matrix.target }} --bundles nsis,msi
+      - name: Collect installers
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $bundle = "src-tauri/target/${{ matrix.target }}/release/bundle"
+          Get-ChildItem "$bundle/nsis/*.exe", "$bundle/msi/*.msi" | ForEach-Object {
+            Copy-Item $_.FullName "dist/"
+          }
+          Get-ChildItem dist
+          if ((Get-ChildItem dist).Count -lt 2) { throw "Expected NSIS .exe and MSI installers" }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installers-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish release with SHA256SUMS
+    needs: build-windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          path: dist
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        working-directory: dist
+        run: |
+          ls -la
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          notes="WSL Harbor $TAG - Windows x64 and ARM64 installers (NSIS .exe and MSI), unsigned: SmartScreen may warn on first run. Verify downloads against SHA256SUMS. WSL Harbor is a GPL-3.0 fork of WSL UI by Octasoft Ltd; not affiliated with or endorsed by Octasoft Ltd (see NOTICE/TRADEMARK)."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "WSL Harbor $TAG" --notes "$notes"
+          fi

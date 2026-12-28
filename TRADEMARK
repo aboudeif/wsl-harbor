@@ -1,0 +1,40 @@
+# Trademark Policy
+
+## Upstream trademarks (Octasoft Ltd)
+
+The following are trademarks of Octasoft Ltd:
+
+- "WSL UI" (the original product name)
+- "Octasoft" (the company name)
+- The WSL UI logo and associated branding assets
+
+WSL Harbor is a fork of WSL UI by Octasoft Ltd, made under GPL-3.0. In line
+with the upstream trademark policy, this fork:
+
+1. Uses a different product name - **WSL Harbor**, not "WSL UI" or any
+   confusingly similar name.
+2. Has removed/replaced all Octasoft branding, logos and icons with its own
+   harbor/anchor icon.
+3. Updates package names, window titles and documentation to the new name.
+4. Does **not** imply endorsement: WSL Harbor is not affiliated with,
+   sponsored by, or endorsed by Octasoft Ltd, and Octasoft Ltd is not
+   responsible for this fork.
+
+Nominative references such as "based on WSL UI" or "forked from WSL UI" are
+used only to give attribution, as permitted by the upstream policy. For
+upstream trademark inquiries, contact Octasoft Ltd via
+https://github.com/octasoft-ltd/wsl-ui.
+
+## WSL Harbor name and icon
+
+"WSL Harbor" and its harbor/anchor icon identify this fork, maintained by
+Abdullah (aboudeif). Forks of WSL Harbor must likewise choose a different
+name and icon and must not imply endorsement by Abdullah or by Octasoft Ltd.
+
+---
+
+This trademark policy applies alongside the GPL-3.0-only license (see
+LICENSE). The license grants rights to the code; this policy governs use of
+the names and branding. (The upstream file previously referred to BUSL-1.1;
+the code is in fact distributed under GPL-3.0, and that reference is
+corrected here.)

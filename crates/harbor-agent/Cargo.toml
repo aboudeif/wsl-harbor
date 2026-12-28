@@ -1,0 +1,16 @@
+[package]
+name = "harbor-agent"
+version = "1.0.0"
+edition = "2021"
+description = "WSL Harbor in-distro agent: JSON-lines over stdin/stdout, no network ports"
+license = "GPL-3.0-only"
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

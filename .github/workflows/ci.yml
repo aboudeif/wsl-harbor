@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  frontend:
+    name: Frontend build and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:run
+      - run: npm run build
+
+  rust:
+    name: Cargo tests and Tauri check (Windows)
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64-pc-windows-msvc, aarch64-pc-windows-msvc]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: |
+            src-tauri
+            crates/wsl-core
+          key: ${{ matrix.target }}
+          cache-on-failure: true
+      # wsl-core (shared/agent-side WSL parsing library) tests
+      - name: Cargo test (crates/wsl-core)
+        working-directory: crates/wsl-core
+        run: cargo test
+      # Tauri backend tests (Windows required for winreg); x64 host only,
+      # ARM64 is compile-checked below since it cannot run on the x64 runner.
+      - name: Cargo test (src-tauri)
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        working-directory: src-tauri
+        run: cargo test
+      - name: Tauri check (${{ matrix.target }})
+        working-directory: src-tauri
+        run: cargo check --target ${{ matrix.target }}
+
+  harbor-agent:
+    name: Harbor agent tests and musl builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          targets: x86_64-unknown-linux-musl,aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: crates/harbor-agent
+          cache-on-failure: true
+      - name: Cargo test (crates/harbor-agent)
+        working-directory: crates/harbor-agent
+        run: cargo test
+      # The agent ships inside the Windows installers as static musl
+      # binaries; make sure both architectures always build.
+      - name: Build musl agent binaries
+        run: bash scripts/build-harbor-agent.sh
+      - name: Smoke test x86_64 agent
+        run: echo '{"id":1,"method":"ping"}' | ./src-tauri/resources/harbor-agent-x86_64-musl
