@@ -88,6 +88,25 @@ jobs:
           }
       - name: Build Tauri installers (NSIS + MSI)
         run: npx tauri build --target ${{ matrix.target }} --bundles nsis,msi
+      # Regression gate for the v1.0.0 bug: the agent binaries were in the
+      # installer under resources/, but the app looked in the install root.
+      # Fail the release if either agent binary (or the resources folder)
+      # is missing from the built MSI. The MSI file table stores file
+      # names as plain text, so a byte scan is a reliable check; the NSIS
+      # installer is built from the same bundle resources.
+      - name: Verify agent binaries are inside the MSI
+        shell: pwsh
+        run: |
+          $bundle = "src-tauri/target/${{ matrix.target }}/release/bundle"
+          $msi = Get-ChildItem "$bundle/msi/*.msi" | Select-Object -First 1
+          if (-not $msi) { throw "No MSI found under $bundle/msi" }
+          $text = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($msi.FullName))
+          foreach ($needle in @("harbor-agent-x86_64-musl", "harbor-agent-aarch64-musl", "resources")) {
+            if (-not $text.Contains($needle)) {
+              throw "MSI $($msi.Name) does not contain '$needle' - agent would be missing after install"
+            }
+            Write-Host "MSI contains $needle"
+          }
       - name: Collect installers
         shell: pwsh
         run: |

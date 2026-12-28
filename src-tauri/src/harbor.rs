@@ -305,6 +305,35 @@ fn resource_for_arch(arch: &str) -> Result<&'static str, String> {
     }
 }
 
+/// Candidate locations of a bundled agent binary inside the resource dir.
+///
+/// Tauri's list-form `bundle.resources: ["resources/*"]` preserves the
+/// source directory structure, so the installed file lives at
+/// `<resource_dir>/resources/<name>` (verified in the v1.0.0 MSI: a
+/// `resources` directory containing both `harbor-agent-*-musl` files).
+/// The flat `<resource_dir>/<name>` layout is kept as a fallback so a
+/// future bundling change (or a dev layout) cannot break agent install
+/// the way v1.0.0 did, when only the flat path was checked.
+pub fn agent_resource_candidates(
+    resource_dir: &std::path::Path,
+    resource_name: &str,
+) -> Vec<std::path::PathBuf> {
+    vec![
+        resource_dir.join("resources").join(resource_name),
+        resource_dir.join(resource_name),
+    ]
+}
+
+/// First existing candidate, or `None` when the bundle is incomplete.
+pub fn resolve_agent_resource(
+    resource_dir: &std::path::Path,
+    resource_name: &str,
+) -> Option<std::path::PathBuf> {
+    agent_resource_candidates(resource_dir, resource_name)
+        .into_iter()
+        .find(|candidate| candidate.is_file())
+}
+
 /// Install or update the agent inside a distro. Requires explicit consent.
 #[tauri::command]
 pub async fn harbor_agent_install(
@@ -333,18 +362,25 @@ pub async fn harbor_agent_install(
     let (_, arch_out, _) = wait_with_input(child, None, HARBOR_TIMEOUT_DEFAULT_SECS)?;
     let resource_name = resource_for_arch(arch_out.trim())?;
 
-    let resource_path = app
+    let resource_dir = app
         .path()
         .resource_dir()
-        .map_err(|e| harbor_error("agent_error", e.to_string()))?
-        .join(resource_name);
+        .map_err(|e| harbor_error("agent_error", e.to_string()))?;
+    let resource_path = resolve_agent_resource(&resource_dir, resource_name).ok_or_else(|| {
+        harbor_error(
+            "agent_binary_missing",
+            "The Harbor agent file that ships with WSL Harbor could not be found, \
+             so it cannot be installed into the distribution. Reinstalling WSL Harbor \
+             should restore it; if the problem continues, please report it as a bug.",
+        )
+    })?;
     let binary = std::fs::read(&resource_path).map_err(|e| {
         harbor_error(
             "agent_binary_missing",
             format!(
-                "bundled agent {} not found ({}). Build crates/harbor-agent for musl and place it in src-tauri/resources/.",
-                resource_path.display(),
-                e
+                "The Harbor agent file that ships with WSL Harbor could not be read ({e}). \
+                 Reinstalling WSL Harbor should restore it; if the problem continues, \
+                 please report it as a bug."
             ),
         )
     })?;
@@ -713,6 +749,38 @@ mod tests {
             );
         }
         assert!(validate_request(&json!({"method": "shell.exec"})).is_err());
+    }
+
+    #[test]
+    fn agent_resource_resolution_covers_both_layouts() {
+        let base =
+            std::env::temp_dir().join(format!("wsl-harbor-resource-test-{}", std::process::id()));
+        let nested_dir = base.join("resources");
+        std::fs::create_dir_all(&nested_dir).unwrap();
+        let name = HARBOR_AGENT_RESOURCE_X86_64;
+
+        // Nothing bundled yet: no candidate resolves.
+        assert!(resolve_agent_resource(&base, name).is_none());
+
+        // Installed layout (Tauri list-form resources preserve structure):
+        // <resource_dir>/resources/<name> — the v1.0.0 bug was looking
+        // only at the flat path below.
+        let nested = nested_dir.join(name);
+        std::fs::write(&nested, b"agent").unwrap();
+        assert_eq!(resolve_agent_resource(&base, name), Some(nested.clone()));
+
+        // Flat fallback layout still resolves when only it exists.
+        std::fs::remove_file(&nested).unwrap();
+        let flat = base.join(name);
+        std::fs::write(&flat, b"agent").unwrap();
+        assert_eq!(resolve_agent_resource(&base, name), Some(flat));
+
+        // Candidate order: nested (real installer layout) first.
+        let candidates = agent_resource_candidates(&base, name);
+        assert_eq!(candidates[0], base.join("resources").join(name));
+        assert_eq!(candidates[1], base.join(name));
+
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]

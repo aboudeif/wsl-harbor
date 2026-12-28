@@ -2,8 +2,8 @@
 //! No network ports are opened, ever. One request per line:
 //!
 //!   {"id":1,"method":"apps.list","params":{},"confirm":false,"confirmRoot":false}
-//!   {"id":1,"ok":true,"agentVersion":"1.0.0","protocol":1,"result":{...}}
-//!   {"id":1,"ok":false,"agentVersion":"1.0.0","protocol":1,
+//!   {"id":1,"ok":true,"agentVersion":"1.0.1","protocol":1,"result":{...}}
+//!   {"id":1,"ok":false,"agentVersion":"1.0.1","protocol":1,
 //!    "error":{"code":"refused","message":"..."}}
 //!
 //! Rules enforced here, regardless of what the host asks:

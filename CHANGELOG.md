@@ -1,5 +1,18 @@
 # Changelog
 
+## WSL Harbor 1.0.1 (2026-12-28)
+
+- **Fix: Harbor agent install failed with "bundled agent ... not found".**
+  The agent binaries were inside the installer all along, under a
+  `resources` subfolder (Tauri preserves the source structure for
+  list-form `bundle.resources`), but the app looked for them directly in
+  the install folder. The app now checks both locations, and the error
+  message no longer tells end users to build anything. The release
+  workflow now also fails if the agent binaries are not inside the
+  built MSI.
+- Dependency updates from Dependabot PR #1 (Tauri, React, i18next and
+  tooling), including a type fix for the i18next update.
+
 ## WSL Harbor 1.0.0 (2026-12-28)
 
 First release of WSL Harbor, a fork of WSL UI v0.21.0 by Octasoft Ltd

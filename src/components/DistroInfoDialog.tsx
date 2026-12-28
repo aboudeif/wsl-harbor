@@ -153,7 +153,10 @@ export function DistroInfoDialog({
   const isRunning = distro.state === "Running";
   const resources = isRunning ? getDistroResources(distro.name) : undefined;
   const metadata = distro.metadata;
-  const sourceReference = getSourceReference(distro, t);
+  const sourceReference = getSourceReference(
+    distro,
+    t as unknown as (key: string, options?: Record<string, string>) => string,
+  );
 
   // WSL configuration state (raw file content)
   const [wslConfRaw, setWslConfRaw] = useState<string | null>(null);

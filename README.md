@@ -98,11 +98,15 @@ language.
 
 ## Download
 
-> **Placeholder - v1.0.0 not published yet.** When released, Windows x64 and
-> ARM64 installers (NSIS `.exe` and MSI) plus `SHA256SUMS` will be attached
-> to the [GitHub Releases](https://github.com/aboudeif/wsl-harbor/releases)
-> page. Installers are unsigned, so Windows SmartScreen may warn on first
-> run; verify the download against `SHA256SUMS` before installing.
+Latest release: **v1.0.1** - Windows x64 and ARM64 installers (NSIS `.exe`
+and MSI) plus `SHA256SUMS` on the
+[GitHub Releases](https://github.com/aboudeif/wsl-harbor/releases) page.
+
+- Windows x64 (most PCs): [WSL.Harbor_1.0.1_x64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.1/WSL.Harbor_1.0.1_x64-setup.exe)
+- Windows ARM64: [WSL.Harbor_1.0.1_arm64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.1/WSL.Harbor_1.0.1_arm64-setup.exe)
+
+Installers are unsigned, so Windows SmartScreen may warn on first run;
+verify the download against `SHA256SUMS` before installing.
 
 ## Build from source
 
