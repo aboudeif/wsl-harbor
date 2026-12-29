@@ -9,6 +9,8 @@ import { PlusIcon, DownloadIcon, RefreshIcon, ShutdownIcon, SettingsIcon, Termin
 import { HelpDialog } from "./HelpDialog";
 import { Button, IconButton } from "./ui/Button";
 import { wslService, SystemDistroInfo } from "../services/wslService";
+import { APP_BRAND } from "../constants/brand";
+import { HarborLogo } from "./HarborLogo";
 
 interface HeaderProps {
   onOpenSettings: () => void;
@@ -69,37 +71,26 @@ export function Header({ onOpenSettings, onOpenHarbor }: HeaderProps) {
       <header className="relative flex items-center justify-between px-6 py-3 border-b border-theme-border-primary bg-gradient-to-r from-theme-bg-primary via-theme-bg-secondary to-theme-bg-primary">
         {/* Ambient glow effect */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-32 bg-[#f97316]/5 blur-3xl rounded-full" />
-          <div className="absolute top-0 right-1/4 w-64 h-24 bg-[#f59e0b]/5 blur-3xl rounded-full" />
+          <div className="absolute top-0 left-1/4 w-96 h-32 bg-teal-500/5 blur-3xl rounded-full" />
+          <div className="absolute top-0 right-1/4 w-64 h-24 bg-cyan-500/5 blur-3xl rounded-full" />
         </div>
 
         {/* Left: Logo, title, and system info */}
         <div className="relative flex items-center gap-6">
           {/* Logo and title */}
           <div className="flex items-center gap-4">
-            {/* Cyber-styled logo */}
             <div className="relative group">
-              <div className="absolute inset-0 bg-[#f97316]/20 blur-xl rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <svg width="33" height="33" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative drop-shadow-lg">
-                <defs>
-                  <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#f59e0b"/>
-                    <stop offset="100%" stopColor="#d97706"/>
-                  </linearGradient>
-                </defs>
-                <rect x="0" y="0" width="512" height="512" rx="76" fill="url(#logoGrad)"/>
-                <path d="M128 179 L256 256 L128 333" stroke="#1a1a1a" strokeWidth="32" strokeLinecap="round" strokeLinejoin="round"/>
-                <rect x="288" y="307" width="140" height="26" rx="13" fill="#1a1a1a"/>
-              </svg>
+              <div className="absolute inset-0 bg-teal-500/20 blur-xl rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <HarborLogo size={33} className="relative" />
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight text-theme-text-primary">
-                  WSL<span className="font-bold text-[#f59e0b]">UI</span>
+                <h1 className="text-2xl font-semibold tracking-tight text-theme-text-primary" dir="ltr">
+                  {APP_BRAND.name}
                 </h1>
                 {appVersion && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-medium bg-amber-500/20 text-amber-400 rounded-full border border-amber-500/30">
+                  <span className="px-1.5 py-0.5 text-[10px] font-medium bg-teal-500/20 text-teal-300 rounded-full border border-teal-500/30">
                     v{appVersion}
                   </span>
                 )}
@@ -235,7 +226,7 @@ export function Header({ onOpenSettings, onOpenHarbor }: HeaderProps) {
         </div>
 
         {/* Bottom accent line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#f97316]/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-500/30 to-transparent" />
       </header>
 
       <ImportDialog isOpen={showImportDialog} onClose={() => setShowImportDialog(false)} />

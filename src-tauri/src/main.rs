@@ -41,8 +41,6 @@ use commands::{
     open_wsl_settings,
     // Logging commands
     set_debug_logging, get_log_path,
-    // Store review
-    open_store_review,
     // RDP commands
     detect_rdp, check_wsl_config_timeouts, check_wsl_config_pending, open_rdp, open_terminal_with_message,
     // Distribution sources (HKLM DistributionListUrl)
@@ -570,8 +568,6 @@ fn main() {
             // Logging commands
             set_debug_logging,
             get_log_path,
-            // Store review
-            open_store_review,
             // RDP commands
             detect_rdp,
             check_wsl_config_timeouts,

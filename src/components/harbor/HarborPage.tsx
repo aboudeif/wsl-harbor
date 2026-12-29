@@ -32,11 +32,21 @@ type ProbeState =
   | "unavailable"
   | "error";
 
-export function HarborPage({ onBack }: { onBack: () => void }) {
+export function HarborPage({
+  onBack,
+  initialDistro,
+  initialTab,
+}: {
+  onBack: () => void;
+  /** Preselected distro when opened from that distro's card. */
+  initialDistro?: string;
+  /** Preselected feature tab when opened from a card action. */
+  initialTab?: HarborTab;
+}) {
   const { t } = useTranslation("harbor");
   const distributions = useDistroStore((state) => state.distributions);
-  const [tab, setTab] = useState<HarborTab>(HARBOR_CONFIG.defaultTab);
-  const [distroName, setDistroName] = useState<string>("");
+  const [tab, setTab] = useState<HarborTab>(initialTab ?? HARBOR_CONFIG.defaultTab);
+  const [distroName, setDistroName] = useState<string>(initialDistro ?? "");
   const [probe, setProbe] = useState<ProbeState>("checking");
   const [probeDetail, setProbeDetail] = useState<string>("");
   const [systemInfo, setSystemInfo] = useState<HarborSystemInfo | null>(null);

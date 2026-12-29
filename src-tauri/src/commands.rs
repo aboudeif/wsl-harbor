@@ -2085,14 +2085,6 @@ pub fn get_log_path() -> String {
     utils::get_config_dir().join("logs").to_string_lossy().to_string()
 }
 
-/// WSL Harbor has no Microsoft Store listing; the upstream product ID was
-/// removed in the rebrand. The command stays registered so the frontend
-/// contract does not break, but it performs no external navigation.
-#[tauri::command]
-pub fn open_store_review() -> Result<(), String> {
-    Err("WSL Harbor has no Microsoft Store listing".to_string())
-}
-
 // ===========================================================================
 // WSL Distribution Sources commands (DistributionListUrl / Append)
 // ===========================================================================

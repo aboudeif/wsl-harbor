@@ -1,15 +1,16 @@
 /**
- * Custom hook for managing Microsoft Store review prompt
+ * Custom hook for managing GitHub star prompt
  *
  * Encapsulates all logic for:
  * - Determining when to show the review prompt
  * - Handling user responses (review, maybe later, no thanks)
  * - Tracking launch counts for "maybe later" flow
- * - Opening the Microsoft Store review page
+ * - Opening the GitHub repository
  */
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { open } from "@tauri-apps/plugin-shell";
+import { APP_BRAND } from "../constants/brand";
 import { useSettingsStore } from "../store/settingsStore";
 import { useDistroStore } from "../store/distroStore";
 import { debug, info } from "../utils/logger";
@@ -100,10 +101,10 @@ export function useReviewPrompt(): UseReviewPromptReturn {
     setShouldShowPrompt(false);
 
     try {
-      await invoke("open_store_review");
-      info("[ReviewPrompt] Opened Store review page successfully");
+      await open(APP_BRAND.repoUrl);
+      info("[ReviewPrompt] Opened GitHub repository successfully");
     } catch (err) {
-      console.error("[ReviewPrompt] Failed to open Store:", err);
+      console.error("[ReviewPrompt] Failed to open GitHub repository:", err);
     }
 
     // Mark as completed - never show again

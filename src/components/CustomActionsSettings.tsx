@@ -311,7 +311,7 @@ export function CustomActionsSettings() {
   const handleExport = async () => {
     try {
       const path = await save({
-        defaultPath: "wsl-ui-actions.json",
+        defaultPath: "wsl-harbor-actions.json",
         filters: [{ name: "JSON", extensions: ["json"] }],
         title: t('exportTitle'),
       });

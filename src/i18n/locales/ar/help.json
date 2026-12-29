@@ -1,14 +1,14 @@
 {
   "title": "المساعدة والتوثيق",
-  "subtitle": "تعلم كيفية استخدام WSL UI",
+  "subtitle": "تعلم كيفية استخدام WSL Harbor",
   "gettingStarted": {
     "title": "البدء",
-    "whatIsWslUi": "ما هو WSL UI؟",
-    "whatIsWslUiText": "WSL UI هو تطبيق سطح مكتب لإدارة توزيعات Windows Subsystem for Linux (WSL). يوفر واجهة رسومية لعمليات WSL الشائعة مثل بدء وإيقاف وإنشاء وتكوين توزيعات Linux.",
     "mainDashboard": "لوحة المعلومات الرئيسية",
     "mainDashboardText": "يعرض العرض الرئيسي جميع توزيعات WSL المثبتة كبطاقات. تعرض كل بطاقة اسم التوزيعة والحالة (متصل/غير متصل) واستخدام القرص وأزرار الإجراءات السريعة.",
     "quickActions": "إجراءات سريعة",
-    "quickActionsText": "انقر على زر القائمة (ثلاث نقاط) في أي بطاقة توزيعة للوصول إلى الإجراءات السريعة مثل فتح الطرفية أو مستكشف الملفات أو IDE أو إدارة التوزيعة."
+    "quickActionsText": "انقر على زر القائمة (ثلاث نقاط) في أي بطاقة توزيعة للوصول إلى الإجراءات السريعة مثل فتح الطرفية أو مستكشف الملفات أو IDE أو إدارة التوزيعة.",
+    "whatIsHarbor": "ما هو WSL Harbor؟",
+    "whatIsHarborText": "WSL Harbor هو تطبيق سطح مكتب لإدارة توزيعات Windows Subsystem for Linux (WSL). يوفر واجهة رسومية لعمليات WSL الشائعة مثل بدء وإيقاف وإنشاء وتكوين توزيعات Linux."
   },
   "distroManagement": {
     "title": "إدارة التوزيعات",
@@ -90,7 +90,7 @@
     "space": "Space",
     "spaceAction": "تبديل مربع الاختيار",
     "accessibility": "إمكانية الوصول",
-    "accessibilityText": "يدعم WSL UI قارئات الشاشة والتنقل بلوحة المفاتيح ويحترم تفضيلات النظام لتقليل الحركة."
+    "accessibilityText": "يدعم WSL Harbor قارئات الشاشة والتنقل بلوحة المفاتيح ويحترم تفضيلات النظام لتقليل الحركة."
   },
   "settingsOverview": {
     "title": "نظرة عامة على الإعدادات",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "الموارد والدعم",
-    "wslUiWebsite": "موقع WSL UI",
-    "githubRepo": "مستودع GitHub",
+    "githubRepo": "الكود المصدري",
     "reportIssue": "الإبلاغ عن مشكلة",
-    "octasoftWebsite": "موقع Octasoft Ltd",
-    "microsoftDocs": "وثائق Microsoft WSL"
+    "microsoftDocs": "وثائق Microsoft WSL",
+    "harborRepo": "WSL Harbor على GitHub",
+    "userGuide": "دليل المستخدم"
   }
 }

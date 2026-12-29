@@ -471,12 +471,11 @@
     "save": "حفظ"
   },
   "about": {
-    "title": "WSL UI",
-    "description": "تطبيق سطح مكتب خفيف لإدارة توزيعات WSL.",
+    "title": "WSL Harbor",
+    "description": "إدارة توزيعات WSL — والتطبيقات والملفات والتنظيف والمستخدمين والصلاحيات والمراقبة والتشخيص داخل كل توزيعة، مباشرة من الكارت بتاعها.",
     "builtWith": "مبني بـ Tauri و React و Rust.",
-    "website": "الموقع",
+    "website": "مستودع GitHub",
     "github": "GitHub",
-    "developedBy": "تم التطوير بواسطة",
     "license": {
       "title": "الترخيص",
       "type": "رخصة جنو العمومية الإصدار 3.0",
@@ -496,6 +495,11 @@
       "windowsVersion": "إصدار Windows",
       "loading": "جارٍ تحميل معلومات WSL...",
       "wslGithub": "WSL على GitHub"
-    }
+    },
+    "attributionTitle": "الإسناد والحقوق",
+    "attributionText": "WSL Harbor نسخة معدّلة (fork) من WSL UI v0.21.0 من Octasoft Ltd، وتُوزَّع برخصة GPL-3.0-only. حقوق النشر والمؤلف الأصلية محفوظة (راجع NOTICE). WSL Harbor غير تابع لـ Octasoft Ltd وغير مدعوم أو معتمد منها.",
+    "attributionLink": "المشروع الأصلي (للإسناد)",
+    "sourceCode": "الكود المصدري (المصدر المقابل للإصدار)",
+    "attributionCopyright": "حقوق النشر © 2026 عبدالله (aboudeif) ومساهمو WSL Harbor؛ الكود الأصلي © Octasoft Ltd والمساهمون."
   }
 }

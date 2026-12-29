@@ -1,14 +1,14 @@
 {
   "title": "Yardım ve Belgeler",
-  "subtitle": "WSL UI kullanımını öğrenin",
+  "subtitle": "WSL Harbor kullanımını öğrenin",
   "gettingStarted": {
     "title": "Başlarken",
-    "whatIsWslUi": "WSL UI Nedir?",
-    "whatIsWslUiText": "WSL UI, Windows Subsystem for Linux (WSL) dağıtımlarını yönetmek için bir masaüstü uygulamasıdır. Başlatma, durdurma, oluşturma ve yapılandırma gibi yaygın WSL işlemleri için grafiksel bir arayüz sağlar.",
     "mainDashboard": "Ana Pano",
     "mainDashboardText": "Ana görünüm, yüklü tüm WSL dağıtımlarınızı kart olarak gösterir. Her kart; dağıtım adını, durumunu (çevrimiçi/çevrimdışı), disk kullanımını ve hızlı eylem düğmelerini görüntüler.",
     "quickActions": "Hızlı Eylemler",
-    "quickActionsText": "Terminal açma, dosya gezgini, IDE veya dağıtımı yönetme gibi hızlı eylemlere erişmek için herhangi bir dağıtım kartındaki menü düğmesine (üç nokta) tıklayın."
+    "quickActionsText": "Terminal açma, dosya gezgini, IDE veya dağıtımı yönetme gibi hızlı eylemlere erişmek için herhangi bir dağıtım kartındaki menü düğmesine (üç nokta) tıklayın.",
+    "whatIsHarbor": "WSL Harbor Nedir?",
+    "whatIsHarborText": "WSL Harbor, Windows Subsystem for Linux (WSL) dağıtımlarını yönetmek için bir masaüstü uygulamasıdır. Başlatma, durdurma, oluşturma ve yapılandırma gibi yaygın WSL işlemleri için grafiksel bir arayüz sağlar."
   },
   "distroManagement": {
     "title": "Dağıtım Yönetimi",
@@ -90,7 +90,7 @@
     "space": "Boşluk",
     "spaceAction": "Onay kutusunu değiştir",
     "accessibility": "Erişilebilirlik",
-    "accessibilityText": "WSL UI, ekran okuyucuları, klavye ile gezinmeyi destekler ve azaltılmış hareket için sistem tercihlerine uyar."
+    "accessibilityText": "WSL Harbor, ekran okuyucuları, klavye ile gezinmeyi destekler ve azaltılmış hareket için sistem tercihlerine uyar."
   },
   "settingsOverview": {
     "title": "Ayarlara Genel Bakış",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Kaynaklar ve Destek",
-    "wslUiWebsite": "WSL UI Web Sitesi",
     "githubRepo": "GitHub Deposu",
     "reportIssue": "Sorun Bildir",
-    "octasoftWebsite": "Octasoft Ltd Web Sitesi",
-    "microsoftDocs": "Microsoft WSL Belgeleri"
+    "microsoftDocs": "Microsoft WSL Belgeleri",
+    "harborRepo": "WSL Harbor Web Sitesi",
+    "userGuide": "User Guide"
   }
 }

@@ -1,14 +1,14 @@
 {
   "title": "ヘルプとドキュメント",
-  "subtitle": "WSL UI の使い方を学ぶ",
+  "subtitle": "WSL Harbor の使い方を学ぶ",
   "gettingStarted": {
     "title": "はじめに",
-    "whatIsWslUi": "WSL UI とは？",
-    "whatIsWslUiText": "WSL UI は Windows Subsystem for Linux (WSL) ディストリビューションを管理するためのデスクトップアプリケーションです。Linux ディストリビューションの起動、停止、作成、設定などの一般的な WSL 操作にグラフィカルインターフェースを提供します。",
     "mainDashboard": "メインダッシュボード",
     "mainDashboardText": "メインビューでは、インストールされたすべての WSL ディストリビューションがカードとして表示されます。各カードにはディストリビューション名、ステータス（オンライン/オフライン）、ディスク使用量、クイックアクションボタンが表示されます。",
     "quickActions": "クイックアクション",
-    "quickActionsText": "ディストリビューションカードのメニューボタン（3 つのドット）をクリックすると、ターミナルの起動、エクスプローラー、IDE の起動、ディストリビューションの管理などのクイックアクションにアクセスできます。"
+    "quickActionsText": "ディストリビューションカードのメニューボタン（3 つのドット）をクリックすると、ターミナルの起動、エクスプローラー、IDE の起動、ディストリビューションの管理などのクイックアクションにアクセスできます。",
+    "whatIsHarbor": "WSL Harbor とは？",
+    "whatIsHarborText": "WSL Harbor は Windows Subsystem for Linux (WSL) ディストリビューションを管理するためのデスクトップアプリケーションです。Linux ディストリビューションの起動、停止、作成、設定などの一般的な WSL 操作にグラフィカルインターフェースを提供します。"
   },
   "distroManagement": {
     "title": "ディストリビューション管理",
@@ -90,7 +90,7 @@
     "space": "Space",
     "spaceAction": "チェックボックスの切り替え",
     "accessibility": "アクセシビリティ",
-    "accessibilityText": "WSL UI はスクリーンリーダーとキーボードナビゲーションをサポートし、視覚効果を抑えるシステム設定に対応しています。"
+    "accessibilityText": "WSL Harbor はスクリーンリーダーとキーボードナビゲーションをサポートし、視覚効果を抑えるシステム設定に対応しています。"
   },
   "settingsOverview": {
     "title": "設定の概要",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "リソースとサポート",
-    "wslUiWebsite": "WSL UI ウェブサイト",
     "githubRepo": "GitHub リポジトリ",
     "reportIssue": "問題を報告",
-    "octasoftWebsite": "Octasoft Ltd ウェブサイト",
-    "microsoftDocs": "Microsoft WSL ドキュメント"
+    "microsoftDocs": "Microsoft WSL ドキュメント",
+    "harborRepo": "WSL Harbor ウェブサイト",
+    "userGuide": "User Guide"
   }
 }

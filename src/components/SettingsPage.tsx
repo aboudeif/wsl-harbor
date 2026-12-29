@@ -9,6 +9,8 @@ import { useTranslation } from "react-i18next";
 import { getVersion } from "@tauri-apps/api/app";
 import { useSettingsStore } from "../store/settingsStore";
 import { wslService, type WslVersionInfo } from "../services/wslService";
+import { APP_BRAND, UPSTREAM_ATTRIBUTION } from "../constants/brand";
+import { HarborLogo } from "./HarborLogo";
 import { CustomActionsSettings } from "./CustomActionsSettings";
 import { DistroSourcesSettings } from "./DistroSourcesSettings";
 import {
@@ -69,7 +71,7 @@ const ICON_MAP: Record<SettingsIconName, React.FC<{ size?: "sm" | "md" | "lg"; c
   info: InfoIcon,
 };
 
-const SETTINGS_TAB_STORAGE_KEY = "wslui-settings-active-tab";
+const SETTINGS_TAB_STORAGE_KEY = "wsl-harbor-settings-active-tab";
 
 /** Map tab IDs with hyphens to camelCase translation keys */
 function tabTranslationKey(tabId: string): string {
@@ -400,7 +402,7 @@ export function SettingsPage({ onBack }: SettingsPageProps) {
                           <span>{t('troubleshooting.openLogFolder')}</span>
                         </button>
                         <a
-                          href="https://wsl-ui.octasoft.co.uk/docs/troubleshooting"
+                          href={APP_BRAND.troubleshootingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-stone-300 bg-stone-800/50 hover:bg-stone-700/50 border border-stone-700 rounded-lg transition-colors"
@@ -443,27 +445,17 @@ export function SettingsPage({ onBack }: SettingsPageProps) {
             {activeTab === "about" && (
               <div className="space-y-6">
                 {/* App Hero */}
-                <section className="relative overflow-hidden bg-linear-to-br from-amber-900/30 via-stone-900/50 to-stone-900/50 border border-amber-800/30 rounded-xl p-8">
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent" />
+                <section className="relative overflow-hidden bg-linear-to-br from-teal-900/30 via-stone-900/50 to-stone-900/50 border border-teal-800/30 rounded-xl p-8">
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-teal-500/10 via-transparent to-transparent" />
                   <div className="relative flex items-center gap-5">
-                    <svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-lg flex-shrink-0">
-                      <defs>
-                        <linearGradient id="aboutLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#f59e0b"/>
-                          <stop offset="100%" stopColor="#d97706"/>
-                        </linearGradient>
-                      </defs>
-                      <rect x="15" y="15" width="90" height="90" rx="18" fill="url(#aboutLogoGrad)"/>
-                      <path d="M35 45 L55 60 L35 75" stroke="#1a1a1a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-                      <rect x="62" y="70" width="26" height="5" rx="2.5" fill="#1a1a1a"/>
-                    </svg>
+                    <HarborLogo size={64} />
                     <div className="flex-1">
                       <div className="flex items-center gap-3">
-                        <h2 className="text-2xl font-semibold text-stone-100">
-                          WSL<span className="font-bold text-amber-500">UI</span>
+                        <h2 className="text-2xl font-semibold text-stone-100" dir="ltr">
+                          {APP_BRAND.name}
                         </h2>
                         {appVersion && (
-                          <span className="px-2 py-0.5 text-xs font-medium bg-amber-500/20 text-amber-400 rounded-full border border-amber-500/30">
+                          <span className="px-2 py-0.5 text-xs font-medium bg-teal-500/20 text-teal-300 rounded-full border border-teal-500/30">
                             v{appVersion}
                           </span>
                         )}
@@ -475,7 +467,7 @@ export function SettingsPage({ onBack }: SettingsPageProps) {
                   <div className="relative mt-6 pt-4 border-t border-stone-700/50 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <a
-                        href="https://wsl-ui.octasoft.co.uk"
+                        href={APP_BRAND.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-300 bg-stone-800/50 hover:bg-stone-700/50 border border-stone-700 rounded-lg transition-colors"
@@ -484,29 +476,29 @@ export function SettingsPage({ onBack }: SettingsPageProps) {
                         <span>{t('about.website')}</span>
                       </a>
                       <a
-                        href="https://github.com/octasoft-ltd/wsl-ui"
+                        href={appVersion ? `${APP_BRAND.repoUrl}/tree/v${appVersion}` : APP_BRAND.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-300 bg-stone-800/50 hover:bg-stone-700/50 border border-stone-700 rounded-lg transition-colors"
                       >
                         <ExternalLinkIcon size="sm" />
-                        <span>{t('about.github')}</span>
+                        <span>{t('about.sourceCode')}</span>
                       </a>
                     </div>
                     <a
-                      href="http://www.octasoft.co.uk"
+                      href={UPSTREAM_ATTRIBUTION.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-stone-400 hover:text-stone-200 transition-colors"
                     >
-                      <span className="text-stone-500 text-sm">{t('about.developedBy')}</span>
-                      <img
-                        src="/octasoft-logo.png"
-                        alt="Octasoft Ltd"
-                        className="h-6 w-6 rounded"
-                      />
-                      <span className="font-medium text-sm">Octasoft Ltd</span>
+                      <ExternalLinkIcon size="sm" />
+                      <span className="text-sm">{t('about.attributionLink')}</span>
                     </a>
+                  </div>
+                  <div className="relative mt-4 text-sm text-stone-400">
+                    <h3 className="font-medium text-stone-200">{t('about.attributionTitle')}</h3>
+                    <p className="mt-1">{t('about.attributionText')}</p>
+                    <p className="mt-1 text-xs text-stone-500">{t('about.attributionCopyright')}</p>
                   </div>
                 </section>
 
@@ -534,7 +526,7 @@ export function SettingsPage({ onBack }: SettingsPageProps) {
                       </div>
                       <div className="flex items-center gap-3">
                         <a
-                          href="https://github.com/octasoft-ltd/wsl-ui/blob/main/LICENSE"
+                          href={APP_BRAND.licenseUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-emerald-400 hover:text-emerald-300 bg-emerald-900/20 hover:bg-emerald-900/30 border border-emerald-800/50 rounded-lg transition-colors"

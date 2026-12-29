@@ -9,6 +9,7 @@ import { useSettingsStore } from "../../store/settingsStore";
 import { supportedLanguages, loadLanguage, resolveLanguage } from "../../i18n";
 import { GlobeIcon, ExternalLinkIcon } from "../icons";
 import { debug } from "../../utils/logger";
+import { APP_BRAND } from "../../constants/brand";
 
 export function LanguageSettings() {
   const { t, i18n } = useTranslation("settings");
@@ -113,7 +114,7 @@ export function LanguageSettings() {
 
           <div className="mt-4 pt-3 border-t border-theme-border-primary/50">
             <a
-              href="https://github.com/octasoft-ltd/wsl-ui/issues/new?template=language-request.yml"
+              href={APP_BRAND.languageRequestUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-theme-text-muted hover:text-theme-accent-primary transition-colors"

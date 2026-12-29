@@ -1,14 +1,14 @@
 {
   "title": "Hilfe und Dokumentation",
-  "subtitle": "Erfahren Sie, wie Sie WSL UI verwenden",
+  "subtitle": "Erfahren Sie, wie Sie WSL Harbor verwenden",
   "gettingStarted": {
     "title": "Erste Schritte",
-    "whatIsWslUi": "Was ist WSL UI?",
-    "whatIsWslUiText": "WSL UI ist eine Desktop-Anwendung zur Verwaltung von Windows Subsystem for Linux (WSL)-Distributionen. Sie bietet eine grafische Oberfläche für gängige WSL-Operationen wie Starten, Stoppen, Erstellen und Konfigurieren von Linux-Distributionen.",
     "mainDashboard": "Haupt-Dashboard",
     "mainDashboardText": "Die Hauptansicht zeigt alle Ihre installierten WSL-Distributionen als Karten an. Jede Karte zeigt den Distributionsnamen, den Status (online/offline), die Festplattennutzung und Schnellaktionsschaltflächen.",
     "quickActions": "Schnellaktionen",
-    "quickActionsText": "Klicken Sie auf die Menüschaltfläche (drei Punkte) auf einer Distributionskarte, um auf Schnellaktionen wie Öffnen eines Terminals, Datei-Explorers, IDE oder Verwalten der Distribution zuzugreifen."
+    "quickActionsText": "Klicken Sie auf die Menüschaltfläche (drei Punkte) auf einer Distributionskarte, um auf Schnellaktionen wie Öffnen eines Terminals, Datei-Explorers, IDE oder Verwalten der Distribution zuzugreifen.",
+    "whatIsHarbor": "Was ist WSL Harbor?",
+    "whatIsHarborText": "WSL Harbor ist eine Desktop-Anwendung zur Verwaltung von Windows Subsystem for Linux (WSL)-Distributionen. Sie bietet eine grafische Oberfläche für gängige WSL-Operationen wie Starten, Stoppen, Erstellen und Konfigurieren von Linux-Distributionen."
   },
   "distroManagement": {
     "title": "Distributionsverwaltung",
@@ -90,7 +90,7 @@
     "space": "Leertaste",
     "spaceAction": "Kontrollkästchen umschalten",
     "accessibility": "Barrierefreiheit",
-    "accessibilityText": "WSL UI unterstützt Bildschirmleseprogramme, Tastaturnavigation und berücksichtigt Systemeinstellungen für reduzierte Animationen."
+    "accessibilityText": "WSL Harbor unterstützt Bildschirmleseprogramme, Tastaturnavigation und berücksichtigt Systemeinstellungen für reduzierte Animationen."
   },
   "settingsOverview": {
     "title": "Einstellungsübersicht",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Ressourcen und Support",
-    "wslUiWebsite": "WSL UI-Webseite",
     "githubRepo": "GitHub-Repository",
     "reportIssue": "Problem melden",
-    "octasoftWebsite": "Octasoft Ltd-Webseite",
-    "microsoftDocs": "Microsoft WSL-Dokumentation"
+    "microsoftDocs": "Microsoft WSL-Dokumentation",
+    "harborRepo": "WSL Harbor-Webseite",
+    "userGuide": "User Guide"
   }
 }

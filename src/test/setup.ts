@@ -141,3 +141,7 @@ vi.mock("@tauri-apps/plugin-dialog", () => ({
   save: vi.fn(),
   open: vi.fn(),
 }));
+
+vi.mock("@tauri-apps/plugin-shell", () => ({
+  open: vi.fn().mockResolvedValue(undefined),
+}));

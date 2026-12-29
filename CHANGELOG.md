@@ -1,5 +1,38 @@
 # Changelog
 
+## WSL Harbor 1.0.3 (2026-12-29)
+
+- **Rebrand completed inside the UI.** The header, About page, help
+  dialog and rating prompt still showed the inherited upstream logo and
+  name (an inline SVG the original rename scan missed); they now show
+  the WSL Harbor anchor logo and name everywhere, in every locale.
+  Links point to this repository; the broken upstream logo image in
+  About is gone. Upstream credit remains as nominative attribution in
+  About/README/NOTICE/CREDITS/TRADEMARK (not affiliated/endorsed).
+  A branding guard test fails CI if the old name/logo returns to a UI
+  surface. Inherited screenshots/video were replaced with current,
+  demo-labelled screenshots (Arabic RTL + English).
+- **Harbor features on each distribution card.** Apps, files, cleanup,
+  users & permissions, monitoring and diagnostics are now buttons
+  directly on each card, opening that feature preselected to that
+  distribution, with the card showing the Harbor agent state
+  (installed / not installed yet / stopped). Nothing that needs the
+  distribution running — Harbor features, terminal, Remote Desktop,
+  Explorer/IDE/restart/custom actions — starts a stopped distribution
+  without explicit confirmation first; agent install still asks
+  separately.
+- **Legal compliance hardening.** LICENSE, NOTICE, CREDITS.md,
+  TRADEMARK and a generated THIRD_PARTY_NOTICES.md (npm + Rust
+  dependencies with SPDX licenses) are bundled inside the installers
+  under `legal/`; release notes link the corresponding source at the
+  release tag; About shows attribution, copyright, license and source
+  links. See docs/LEGAL_COMPLIANCE.md for the audit. The rating prompt
+  no longer pretends there is a Microsoft Store listing — it opens this
+  GitHub repository.
+- Note: v1.0.3 is still unsigned, so SmartScreen/Defender may still
+  warn until code signing is granted or Microsoft clears the files.
+  Verify SHA-256 against `SHA256SUMS`; never disable Defender.
+
 ## WSL Harbor 1.0.2 (2026-12-28)
 
 - **Windows Defender false-positive response.** Defender blocked the

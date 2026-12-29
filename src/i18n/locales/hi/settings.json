@@ -471,12 +471,11 @@
     "save": "सहेजें"
   },
   "about": {
-    "title": "WSL UI",
+    "title": "WSL Harbor",
     "description": "WSL डिस्ट्रिब्यूशन प्रबंधित करने के लिए एक हल्का डेस्कटॉप एप्लिकेशन।",
     "builtWith": "Tauri, React और Rust के साथ निर्मित।",
     "website": "वेबसाइट",
     "github": "GitHub",
-    "developedBy": "द्वारा विकसित",
     "license": {
       "title": "लाइसेंस",
       "type": "GNU जनरल पब्लिक लाइसेंस v3.0",
@@ -496,6 +495,11 @@
       "windowsVersion": "Windows संस्करण",
       "loading": "WSL जानकारी लोड हो रही है...",
       "wslGithub": "GitHub पर WSL"
-    }
+    },
+    "attributionTitle": "Attribution",
+    "attributionText": "WSL Harbor is a modified fork of WSL UI v0.21.0 by Octasoft Ltd, distributed under GPL-3.0-only. Original copyright and author rights are preserved (see NOTICE). WSL Harbor is not affiliated with, sponsored by, or endorsed by Octasoft Ltd.",
+    "attributionLink": "Upstream project (attribution)",
+    "sourceCode": "Source code (corresponding source)",
+    "attributionCopyright": "Copyright (C) 2026 Abdullah (aboudeif) and WSL Harbor contributors; original code Copyright (C) Octasoft Ltd and contributors."
   }
 }

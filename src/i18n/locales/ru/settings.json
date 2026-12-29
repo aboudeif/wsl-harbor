@@ -471,12 +471,11 @@
     "save": "Сохранить"
   },
   "about": {
-    "title": "WSL UI",
+    "title": "WSL Harbor",
     "description": "Лёгкое настольное приложение для управления дистрибутивами WSL.",
     "builtWith": "Создано на Tauri, React и Rust.",
     "website": "Сайт",
     "github": "GitHub",
-    "developedBy": "Разработано",
     "license": {
       "title": "Лицензия",
       "type": "Стандартная общественная лицензия GNU версии 3.0",
@@ -496,6 +495,11 @@
       "windowsVersion": "Версия Windows",
       "loading": "Загрузка информации WSL...",
       "wslGithub": "WSL на GitHub"
-    }
+    },
+    "attributionTitle": "Attribution",
+    "attributionText": "WSL Harbor is a modified fork of WSL UI v0.21.0 by Octasoft Ltd, distributed under GPL-3.0-only. Original copyright and author rights are preserved (see NOTICE). WSL Harbor is not affiliated with, sponsored by, or endorsed by Octasoft Ltd.",
+    "attributionLink": "Upstream project (attribution)",
+    "sourceCode": "Source code (corresponding source)",
+    "attributionCopyright": "Copyright (C) 2026 Abdullah (aboudeif) and WSL Harbor contributors; original code Copyright (C) Octasoft Ltd and contributors."
   }
 }

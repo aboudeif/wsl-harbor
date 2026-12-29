@@ -8,6 +8,7 @@ import { runStartupAction } from "./startupActions";
 import { useNotificationStore } from "./notificationStore";
 import { parseError, logError, formatError } from "../utils/errors";
 import { logger, info, warn } from "../utils/logger";
+import { APP_BRAND } from "../constants/brand";
 
 /** Result of opening remote desktop */
 export type RdpOpenResult = {
@@ -452,7 +453,7 @@ export const useDistroStore = create<DistroStore>((set, get) => ({
       if (!configStatus.timeoutsConfigured) {
         const message = [
           "This terminal keeps your WSL distro running during the RDP session.",
-          "To avoid this, see: https://wsl-ui.octasoft.co.uk/docs/troubleshooting#issue-9-rdp-session-disconnects-immediately"
+          `To avoid this, see: ${APP_BRAND.troubleshootingUrl}#issue-9-rdp-session-disconnects-immediately`
         ].join("\n");
         await wslService.openTerminalWithMessage(name, id, message);
         // Brief delay to let terminal launch before RDP, so RDP gets focus

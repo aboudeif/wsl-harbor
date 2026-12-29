@@ -48,6 +48,7 @@ export function QuickActionsMenu({ distro, disabled }: QuickActionsMenuProps) {
   const [showSparseConfirm, setShowSparseConfirm] = useState(false);
   const [showOutputDialog, setShowOutputDialog] = useState<{ title: string; output: string; error?: string } | null>(null);
   const [showPasswordPrompt, setShowPasswordPrompt] = useState<CustomAction | null>(null);
+  const [pendingStartActionId, setPendingStartActionId] = useState<string | null>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
   const {
     setDefault,
@@ -105,8 +106,25 @@ export function QuickActionsMenu({ distro, disabled }: QuickActionsMenuProps) {
     }, { requiresShutdown: true });
   };
 
-  // Route action IDs from the popup to existing action handlers
+  // Consent principle: actions that need the distro running must not
+  // start a stopped distro silently — ask first, then run the action.
   const handlePopupAction = (actionId: string) => {
+    const needsRunning =
+      actionId === "explorer" ||
+      actionId === "ide" ||
+      actionId === "restart" ||
+      (actionId.startsWith("custom:") &&
+        !actions.find((a) => a.id === actionId.slice("custom:".length))
+          ?.requiresStopped);
+    if (needsRunning && distro.state !== "Running") {
+      setPendingStartActionId(actionId);
+      return;
+    }
+    executePopupAction(actionId);
+  };
+
+  // Route action IDs from the popup to existing action handlers
+  const executePopupAction = (actionId: string) => {
     // Built-in actions
     if (actionId === "info") {
       setShowInfoDialog(true);
@@ -422,6 +440,20 @@ export function QuickActionsMenu({ distro, disabled }: QuickActionsMenuProps) {
         distroId={distro.id || ""}
         currentName={distro.name}
         onClose={() => setShowRenameDialog(false)}
+      />
+
+      {/* Start-consent dialog: never start a stopped distro silently */}
+      <ConfirmDialog
+        isOpen={pendingStartActionId !== null}
+        title={t('harbor:startConfirmTitle', { distro: distro.name })}
+        message={t('harbor:startConfirmBody', { distro: distro.name })}
+        confirmLabel={t('harbor:startConfirmButton', { distro: distro.name })}
+        onConfirm={() => {
+          const actionId = pendingStartActionId;
+          setPendingStartActionId(null);
+          if (actionId) executePopupAction(actionId);
+        }}
+        onCancel={() => setPendingStartActionId(null)}
       />
 
       {/* Confirm Dialog for custom actions */}

@@ -1,14 +1,14 @@
 {
   "title": "Ajuda e documentação",
-  "subtitle": "Aprenda a usar o WSL UI",
+  "subtitle": "Aprenda a usar o WSL Harbor",
   "gettingStarted": {
     "title": "Primeiros passos",
-    "whatIsWslUi": "O que é o WSL UI?",
-    "whatIsWslUiText": "O WSL UI é um aplicativo de desktop para gerenciar distribuições do Windows Subsystem for Linux (WSL). Ele fornece uma interface gráfica para operações comuns do WSL como iniciar, parar, criar e configurar distribuições Linux.",
     "mainDashboard": "Painel principal",
     "mainDashboardText": "A visualização principal mostra todas as suas distribuições WSL instaladas como cartões. Cada cartão exibe o nome da distribuição, status (online/offline), uso de disco e botões de ação rápida.",
     "quickActions": "Ações rápidas",
-    "quickActionsText": "Clique no botão de menu (três pontos) em qualquer cartão de distribuição para acessar ações rápidas como abrir um terminal, explorador de arquivos, IDE ou gerenciar a distribuição."
+    "quickActionsText": "Clique no botão de menu (três pontos) em qualquer cartão de distribuição para acessar ações rápidas como abrir um terminal, explorador de arquivos, IDE ou gerenciar a distribuição.",
+    "whatIsHarbor": "O que é o WSL Harbor?",
+    "whatIsHarborText": "O WSL Harbor é um aplicativo de desktop para gerenciar distribuições do Windows Subsystem for Linux (WSL). Ele fornece uma interface gráfica para operações comuns do WSL como iniciar, parar, criar e configurar distribuições Linux."
   },
   "distroManagement": {
     "title": "Gerenciamento de distribuições",
@@ -90,7 +90,7 @@
     "space": "Espaço",
     "spaceAction": "Alternar caixa de seleção",
     "accessibility": "Acessibilidade",
-    "accessibilityText": "O WSL UI suporta leitores de tela, navegação por teclado e respeita as preferências do sistema para movimento reduzido."
+    "accessibilityText": "O WSL Harbor suporta leitores de tela, navegação por teclado e respeita as preferências do sistema para movimento reduzido."
   },
   "settingsOverview": {
     "title": "Visão geral das configurações",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Recursos e suporte",
-    "wslUiWebsite": "Site do WSL UI",
     "githubRepo": "Repositório no GitHub",
     "reportIssue": "Relatar um problema",
-    "octasoftWebsite": "Site da Octasoft Ltd",
-    "microsoftDocs": "Documentação WSL da Microsoft"
+    "microsoftDocs": "Documentação WSL da Microsoft",
+    "harborRepo": "Site do WSL Harbor",
+    "userGuide": "User Guide"
   }
 }

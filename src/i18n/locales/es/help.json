@@ -1,14 +1,14 @@
 {
   "title": "Ayuda y documentación",
-  "subtitle": "Aprenda a usar WSL UI",
+  "subtitle": "Aprenda a usar WSL Harbor",
   "gettingStarted": {
     "title": "Primeros pasos",
-    "whatIsWslUi": "¿Qué es WSL UI?",
-    "whatIsWslUiText": "WSL UI es una aplicación de escritorio para administrar distribuciones de Windows Subsystem for Linux (WSL). Proporciona una interfaz gráfica para operaciones comunes de WSL como iniciar, detener, crear y configurar distribuciones Linux.",
     "mainDashboard": "Panel principal",
     "mainDashboardText": "La vista principal muestra todas sus distribuciones WSL instaladas como tarjetas. Cada tarjeta muestra el nombre de la distribución, el estado (en línea/sin conexión), el uso del disco y botones de acción rápida.",
     "quickActions": "Acciones rápidas",
-    "quickActionsText": "Haga clic en el botón de menú (tres puntos) en cualquier tarjeta de distribución para acceder a acciones rápidas como abrir una terminal, explorador de archivos, IDE o administrar la distribución."
+    "quickActionsText": "Haga clic en el botón de menú (tres puntos) en cualquier tarjeta de distribución para acceder a acciones rápidas como abrir una terminal, explorador de archivos, IDE o administrar la distribución.",
+    "whatIsHarbor": "¿Qué es WSL Harbor?",
+    "whatIsHarborText": "WSL Harbor es una aplicación de escritorio para administrar distribuciones de Windows Subsystem for Linux (WSL). Proporciona una interfaz gráfica para operaciones comunes de WSL como iniciar, detener, crear y configurar distribuciones Linux."
   },
   "distroManagement": {
     "title": "Administración de distribuciones",
@@ -90,7 +90,7 @@
     "space": "Espacio",
     "spaceAction": "Alternar casilla de verificación",
     "accessibility": "Accesibilidad",
-    "accessibilityText": "WSL UI es compatible con lectores de pantalla, navegación por teclado y respeta las preferencias del sistema para movimiento reducido."
+    "accessibilityText": "WSL Harbor es compatible con lectores de pantalla, navegación por teclado y respeta las preferencias del sistema para movimiento reducido."
   },
   "settingsOverview": {
     "title": "Resumen de configuración",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Recursos y soporte",
-    "wslUiWebsite": "Sitio web de WSL UI",
     "githubRepo": "Repositorio de GitHub",
     "reportIssue": "Reportar un problema",
-    "octasoftWebsite": "Sitio web de Octasoft Ltd",
-    "microsoftDocs": "Documentación de WSL de Microsoft"
+    "microsoftDocs": "Documentación de WSL de Microsoft",
+    "harborRepo": "Sitio web de WSL Harbor",
+    "userGuide": "User Guide"
   }
 }

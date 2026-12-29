@@ -254,5 +254,13 @@
   "agentStartButton": "Start {{distro}}",
   "agentRemoveButton": "Remove agent",
   "agentRemoveTitle": "Remove the Harbor agent from {{distro}}?",
-  "agentRemoveBody": "This deletes the single harbor-agent file at {{path}} inside {{distro}}. Your files, apps and users are not touched. Harbor screens for this distribution will stop working until you install it again."
+  "agentRemoveBody": "This deletes the single harbor-agent file at {{path}} inside {{distro}}. Your files, apps and users are not touched. Harbor screens for this distribution will stop working until you install it again.",
+  "cardTitle": "Harbor tools for this distribution",
+  "cardAgentReady": "Harbor agent installed",
+  "cardAgentMissing": "Harbor agent not installed yet — you will be asked before installing it.",
+  "cardAgentUnknown": "Harbor agent status unknown — you will be asked before installing it.",
+  "cardStopped": "Stopped — you will be asked before starting it.",
+  "startConfirmTitle": "Start {{distro}}?",
+  "startConfirmBody": "{{distro}} is stopped. This action needs it running, so it will be started now and stay running afterwards. Nothing starts without your confirmation.",
+  "startConfirmButton": "Start {{distro}} and continue"
 }

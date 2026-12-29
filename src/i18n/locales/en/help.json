@@ -1,14 +1,14 @@
 {
   "title": "Help & Documentation",
-  "subtitle": "Learn how to use WSL UI",
+  "subtitle": "Learn how to use WSL Harbor",
   "gettingStarted": {
     "title": "Getting Started",
-    "whatIsWslUi": "What is WSL UI?",
-    "whatIsWslUiText": "WSL UI is a desktop application for managing Windows Subsystem for Linux (WSL) distributions. It provides a graphical interface for common WSL operations like starting, stopping, creating, and configuring Linux distributions.",
     "mainDashboard": "Main Dashboard",
     "mainDashboardText": "The main view shows all your installed WSL distributions as cards. Each card displays the distribution name, status (online/offline), disk usage, and quick action buttons.",
     "quickActions": "Quick Actions",
-    "quickActionsText": "Click the menu button (three dots) on any distribution card to access quick actions like opening a terminal, file explorer, IDE, or managing the distribution."
+    "quickActionsText": "Click the menu button (three dots) on any distribution card to access quick actions like opening a terminal, file explorer, IDE, or managing the distribution.",
+    "whatIsHarbor": "What is WSL Harbor?",
+    "whatIsHarborText": "WSL Harbor is a desktop application for managing Windows Subsystem for Linux (WSL) distributions. It provides a graphical interface for common WSL operations like starting, stopping, creating, and configuring Linux distributions."
   },
   "distroManagement": {
     "title": "Distribution Management",
@@ -90,7 +90,7 @@
     "space": "Space",
     "spaceAction": "Toggle checkbox",
     "accessibility": "Accessibility",
-    "accessibilityText": "WSL UI supports screen readers, keyboard navigation, and respects system preferences for reduced motion."
+    "accessibilityText": "WSL Harbor supports screen readers, keyboard navigation, and respects system preferences for reduced motion."
   },
   "settingsOverview": {
     "title": "Settings Overview",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Resources & Support",
-    "wslUiWebsite": "WSL UI Website",
-    "githubRepo": "GitHub Repository",
+    "githubRepo": "Source code",
     "reportIssue": "Report an Issue",
-    "octasoftWebsite": "Octasoft Ltd Website",
-    "microsoftDocs": "Microsoft WSL Documentation"
+    "microsoftDocs": "Microsoft WSL Documentation",
+    "harborRepo": "WSL Harbor on GitHub",
+    "userGuide": "User Guide"
   }
 }

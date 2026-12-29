@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { invoke } from '@tauri-apps/api/core';
+import { open } from '@tauri-apps/plugin-shell';
+import { APP_BRAND } from '../constants/brand';
 import { useReviewPrompt } from './useReviewPrompt';
 import { useSettingsStore } from '../store/settingsStore';
 import { useDistroStore } from '../store/distroStore';
@@ -215,7 +217,7 @@ describe('useReviewPrompt', () => {
   });
 
   describe('handleReview', () => {
-    it('should call open_store_review command', async () => {
+    it('should open the GitHub repository (no fake Store review)', async () => {
       vi.mocked(invoke).mockResolvedValue(undefined);
 
       useSettingsStore.setState({
@@ -233,7 +235,7 @@ describe('useReviewPrompt', () => {
         await result.current.handleReview();
       });
 
-      expect(invoke).toHaveBeenCalledWith('open_store_review');
+      expect(open).toHaveBeenCalledWith(APP_BRAND.repoUrl);
     });
 
     it('should set reviewPromptState to completed', async () => {

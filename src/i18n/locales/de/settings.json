@@ -471,12 +471,11 @@
     "save": "Speichern"
   },
   "about": {
-    "title": "WSL UI",
+    "title": "WSL Harbor",
     "description": "Eine leichtgewichtige Desktop-Anwendung zur Verwaltung von WSL-Distributionen.",
     "builtWith": "Erstellt mit Tauri, React und Rust.",
     "website": "Webseite",
     "github": "GitHub",
-    "developedBy": "Entwickelt von",
     "license": {
       "title": "Lizenz",
       "type": "GNU General Public License v3.0",
@@ -496,6 +495,11 @@
       "windowsVersion": "Windows-Version",
       "loading": "WSL-Informationen werden geladen...",
       "wslGithub": "WSL auf GitHub"
-    }
+    },
+    "attributionTitle": "Attribution",
+    "attributionText": "WSL Harbor is a modified fork of WSL UI v0.21.0 by Octasoft Ltd, distributed under GPL-3.0-only. Original copyright and author rights are preserved (see NOTICE). WSL Harbor is not affiliated with, sponsored by, or endorsed by Octasoft Ltd.",
+    "attributionLink": "Upstream project (attribution)",
+    "sourceCode": "Source code (corresponding source)",
+    "attributionCopyright": "Copyright (C) 2026 Abdullah (aboudeif) and WSL Harbor contributors; original code Copyright (C) Octasoft Ltd and contributors."
   }
 }

@@ -1,4 +1,4 @@
-import { useState, memo } from "react";
+import { useEffect, useState, memo } from "react";
 import { useTranslation } from "react-i18next";
 import type { Distribution } from "../types/distribution";
 import { formatBytes, INSTALL_SOURCE_COLORS } from "../types/distribution";
@@ -10,19 +10,31 @@ import { NoRdpDetectedDialog } from "./NoRdpDetectedDialog";
 import { QuickActionsMenu } from "./QuickActionsMenu";
 import { IconButton } from "./ui/Button";
 import { PlayIcon, StopIcon, TrashIcon, SourceIcon, TerminalWindowIcon, MonitorIcon } from "./icons";
+import { HARBOR_TABS, type HarborTab } from "../constants/harbor";
+import { harborService, setHarborAllowStart } from "../services/harborService";
 
 interface DistroCardProps {
   distro: Distribution;
   index?: number;
+  /** Open a Harbor feature preselected to THIS distro (from its card). */
+  onOpenHarborFeature?: (distroName: string, tab: HarborTab) => void;
 }
 
-function DistroCardComponent({ distro, index = 0 }: DistroCardProps) {
+type AgentState = "checking" | "ready" | "missing" | "unknown" | "stopped";
+type PendingStart =
+  | { kind: "harbor"; tab: HarborTab }
+  | { kind: "terminal" }
+  | { kind: "remote" };
+
+function DistroCardComponent({ distro, index = 0, onOpenHarborFeature }: DistroCardProps) {
   const { t } = useTranslation("dashboard");
   const { startDistro, stopDistro, deleteDistro, openTerminal, openRemoteDesktop, actionInProgress, compactingDistro } = useDistroStore();
   const { getDistroResources } = useResourceStore();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showInfoDialog, setShowInfoDialog] = useState(false);
   const [showNoRdpDialog, setShowNoRdpDialog] = useState(false);
+  const [agentState, setAgentState] = useState<AgentState>("checking");
+  const [pendingStart, setPendingStart] = useState<PendingStart | null>(null);
 
   const isRunning = distro.state === "Running";
   const isCompacting = compactingDistro === distro.name;
@@ -43,11 +55,78 @@ function DistroCardComponent({ distro, index = 0 }: DistroCardProps) {
     setShowDeleteConfirm(true);
   };
 
+  // Honest per-card agent state. Probing never starts a stopped distro:
+  // a stopped card just says confirmation will be asked first.
+  useEffect(() => {
+    if (!isRunning) {
+      setAgentState("stopped");
+      return;
+    }
+    let cancelled = false;
+    setAgentState("checking");
+    harborService
+      .agentStatus(distro.name)
+      .then((status) => {
+        if (!cancelled) {
+          setAgentState(status?.installed && !status.updateAvailable ? "ready" : "missing");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setAgentState("unknown");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [distro.name, isRunning]);
+
   const handleOpenRemoteDesktop = async () => {
     const result = await openRemoteDesktop(distro.name, distro.id);
     if (!result.success && result.type === "none") {
       // Show the "no RDP detected" dialog
       setShowNoRdpDialog(true);
+    }
+  };
+
+  // Consent principle: nothing that needs the distro running (Harbor
+  // features, terminal, Remote Desktop) may start a stopped distro
+  // without the user's explicit confirmation on this card first.
+  const requestHarborFeature = (tab: HarborTab) => {
+    if (isRunning) {
+      onOpenHarborFeature?.(distro.name, tab);
+    } else {
+      setPendingStart({ kind: "harbor", tab });
+    }
+  };
+
+  const requestTerminal = () => {
+    if (isRunning) {
+      openTerminal(distro.name, distro.id);
+    } else {
+      setPendingStart({ kind: "terminal" });
+    }
+  };
+
+  const requestRemoteDesktop = () => {
+    if (isRunning) {
+      void handleOpenRemoteDesktop();
+    } else {
+      setPendingStart({ kind: "remote" });
+    }
+  };
+
+  const confirmPendingStart = () => {
+    const pending = pendingStart;
+    setPendingStart(null);
+    if (!pending) return;
+    if (pending.kind === "harbor") {
+      // The user just consented to starting this distro for Harbor;
+      // agent install still asks separately on the Harbor page.
+      setHarborAllowStart(distro.name, true);
+      onOpenHarborFeature?.(distro.name, pending.tab);
+    } else if (pending.kind === "terminal") {
+      openTerminal(distro.name, distro.id);
+    } else {
+      void handleOpenRemoteDesktop();
     }
   };
 
@@ -210,7 +289,7 @@ function DistroCardComponent({ distro, index = 0 }: DistroCardProps) {
             variant="secondary"
             colorScheme="amber"
             className="btn-cyber"
-            onClick={() => openTerminal(distro.name, distro.id)}
+            onClick={requestTerminal}
             disabled={isDisabled}
             data-testid="terminal-button"
           />
@@ -221,7 +300,7 @@ function DistroCardComponent({ distro, index = 0 }: DistroCardProps) {
             variant="secondary"
             colorScheme="blue"
             className="btn-cyber"
-            onClick={handleOpenRemoteDesktop}
+            onClick={requestRemoteDesktop}
             disabled={isDisabled}
             data-testid="rdp-button"
           />
@@ -237,6 +316,40 @@ function DistroCardComponent({ distro, index = 0 }: DistroCardProps) {
             disabled={isDisabled}
             data-testid="delete-button"
           />
+        </div>
+
+        {/* Harbor features for THIS distro, directly on its card */}
+        <div className="mt-4 border-t border-theme-border-primary pt-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-theme-text-secondary">
+              {t('harbor:cardTitle')}
+            </h4>
+            <span
+              data-testid={`harbor-agent-state-${distro.name}`}
+              className="text-[11px] text-theme-text-muted"
+            >
+              {agentState === "ready" && t('harbor:cardAgentReady')}
+              {agentState === "missing" && t('harbor:cardAgentMissing')}
+              {agentState === "unknown" && t('harbor:cardAgentUnknown')}
+              {agentState === "stopped" && t('harbor:cardStopped')}
+              {agentState === "checking" && t('harbor:loading')}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {HARBOR_TABS.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                disabled={isDisabled || !onOpenHarborFeature}
+                onClick={() => requestHarborFeature(tab)}
+                data-testid={`harbor-action-${tab}-${distro.name}`}
+                aria-label={`${t(`harbor:tabs.${tab}`)} — ${distro.name}`}
+                className="btn-cyber rounded-lg border border-[rgba(var(--accent-primary-rgb),0.35)] bg-[rgba(var(--accent-primary-rgb),0.08)] px-2 py-2 text-xs font-medium text-theme-accent-primary transition-all hover:bg-[rgba(var(--accent-primary-rgb),0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-accent-primary disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {t(`harbor:tabs.${tab}`)}
+              </button>
+            ))}
+          </div>
         </div>
 
       </div>
@@ -259,6 +372,15 @@ function DistroCardComponent({ distro, index = 0 }: DistroCardProps) {
         isOpen={showInfoDialog}
         distro={distro}
         onClose={() => setShowInfoDialog(false)}
+      />
+
+      <ConfirmDialog
+        isOpen={pendingStart !== null}
+        title={t('harbor:startConfirmTitle', { distro: distro.name })}
+        message={t('harbor:startConfirmBody', { distro: distro.name })}
+        confirmLabel={t('harbor:startConfirmButton', { distro: distro.name })}
+        onConfirm={confirmPendingStart}
+        onCancel={() => setPendingStart(null)}
       />
 
       <NoRdpDetectedDialog

@@ -101,7 +101,7 @@ jobs:
           $msi = Get-ChildItem "$bundle/msi/*.msi" | Select-Object -First 1
           if (-not $msi) { throw "No MSI found under $bundle/msi" }
           $text = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($msi.FullName))
-          foreach ($needle in @("harbor-agent-x86_64-musl", "harbor-agent-aarch64-musl", "resources")) {
+          foreach ($needle in @("harbor-agent-x86_64-musl", "harbor-agent-aarch64-musl", "resources", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md")) {
             if (-not $text.Contains($needle)) {
               throw "MSI $($msi.Name) does not contain '$needle' - agent would be missing after install"
             }
@@ -164,7 +164,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          notes="WSL Harbor $TAG - Windows x64 and ARM64 installers (NSIS .exe and MSI), unsigned: SmartScreen may warn on first run and Defender may flag a new unsigned installer (false positive reported for v1.0.1). Verify downloads against SHA256SUMS before installing; if Defender blocks the NSIS .exe, use the MSI for your architecture, and never disable Defender. See README (Windows Defender / SmartScreen warnings) and docs/CODE_SIGNING.md. WSL Harbor is a GPL-3.0 fork of WSL UI by Octasoft Ltd; not affiliated with or endorsed by Octasoft Ltd (see NOTICE/TRADEMARK)."
+          notes="WSL Harbor $TAG - Windows x64 and ARM64 installers (NSIS .exe and MSI), unsigned: SmartScreen may warn on first run and Defender may flag a new unsigned installer (false positive reported for v1.0.1). Verify downloads against SHA256SUMS before installing; if Defender blocks the NSIS .exe, use the MSI for your architecture, and never disable Defender. Corresponding source for this release: https://github.com/aboudeif/wsl-harbor/tree/$TAG (GPL-3.0-only; LICENSE/NOTICE/THIRD_PARTY_NOTICES.md are also inside the installers under legal/). See README (Windows Defender / SmartScreen warnings) and docs/CODE_SIGNING.md. WSL Harbor is a GPL-3.0 fork of WSL UI by Octasoft Ltd; not affiliated with or endorsed by Octasoft Ltd (see NOTICE/TRADEMARK)."
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.exe dist/*.msi dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
           else

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { DistroCard } from './DistroCard';
 import { useDistroStore } from '../store/distroStore';
 import { useResourceStore } from '../store/resourceStore';
@@ -8,6 +8,11 @@ import type { Distribution } from '../types/distribution';
 // Mock the stores
 vi.mock('../store/distroStore');
 vi.mock('../store/resourceStore');
+vi.mock('../services/harborService', () => ({
+  harborService: { agentStatus: vi.fn() },
+  setHarborAllowStart: vi.fn(),
+}));
+import { harborService, setHarborAllowStart } from '../services/harborService';
 
 // Mock QuickActionsMenu to simplify tests
 vi.mock('./QuickActionsMenu', () => ({
@@ -23,6 +28,8 @@ describe('DistroCard', () => {
   const mockStopDistro = vi.fn();
   const mockDeleteDistro = vi.fn();
   const mockGetDistroResources = vi.fn();
+  const mockOpenTerminal = vi.fn();
+  const mockOpenRemoteDesktop = vi.fn().mockResolvedValue({ success: true });
 
   const runningDistro: Distribution = {
     name: 'Ubuntu',
@@ -46,7 +53,13 @@ describe('DistroCard', () => {
       startDistro: mockStartDistro,
       stopDistro: mockStopDistro,
       deleteDistro: mockDeleteDistro,
+      openTerminal: mockOpenTerminal,
+      openRemoteDesktop: mockOpenRemoteDesktop,
       actionInProgress: null,
+      compactingDistro: null,
+    } as any);
+    vi.mocked(harborService.agentStatus).mockResolvedValue({
+      distro: 'Ubuntu', installed: true, compatible: true, updateAvailable: false,
     } as any);
     vi.mocked(useResourceStore).mockReturnValue({
       getDistroResources: mockGetDistroResources,
@@ -312,5 +325,63 @@ describe('DistroCard', () => {
       expect(screen.getByText(/50\.0%/)).toBeInTheDocument();
     });
   });
-});
 
+  describe('Harbor features on the card', () => {
+    it('shows all six Harbor actions on the card itself', async () => {
+      render(<DistroCard distro={runningDistro} onOpenHarborFeature={vi.fn()} />);
+      for (const tab of ['apps', 'files', 'cleanup', 'users', 'monitoring', 'diagnostics']) {
+        expect(screen.getByTestId(`harbor-action-${tab}-Ubuntu`)).toBeInTheDocument();
+      }
+      expect(screen.getByText('Users & permissions')).toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.getByTestId('harbor-agent-state-Ubuntu')).toHaveTextContent('Harbor agent installed'),
+      );
+    });
+
+    it('opens the feature preselected to this distro when running', () => {
+      const onOpen = vi.fn();
+      render(<DistroCard distro={runningDistro} onOpenHarborFeature={onOpen} />);
+      fireEvent.click(screen.getByTestId('harbor-action-files-Ubuntu'));
+      expect(onOpen).toHaveBeenCalledWith('Ubuntu', 'files');
+    });
+
+    it('asks before starting a stopped distro for a Harbor feature', () => {
+      const onOpen = vi.fn();
+      render(<DistroCard distro={stoppedDistro} onOpenHarborFeature={onOpen} />);
+      expect(screen.getByTestId('harbor-agent-state-Debian')).toHaveTextContent(/asked before starting/);
+      fireEvent.click(screen.getByTestId('harbor-action-apps-Debian'));
+      // Nothing opened/started yet: explicit confirmation first.
+      expect(onOpen).not.toHaveBeenCalled();
+      expect(screen.getByText('Start Debian?')).toBeInTheDocument();
+      fireEvent.click(screen.getByText('Start Debian and continue'));
+      expect(setHarborAllowStart).toHaveBeenCalledWith('Debian', true);
+      expect(onOpen).toHaveBeenCalledWith('Debian', 'apps');
+    });
+
+    it('cancelling the start confirmation opens nothing', () => {
+      const onOpen = vi.fn();
+      render(<DistroCard distro={stoppedDistro} onOpenHarborFeature={onOpen} />);
+      fireEvent.click(screen.getByTestId('harbor-action-cleanup-Debian'));
+      fireEvent.click(screen.getByText('Cancel'));
+      expect(onOpen).not.toHaveBeenCalled();
+    });
+
+    it('asks before Remote Desktop starts a stopped distro', async () => {
+      render(<DistroCard distro={stoppedDistro} onOpenHarborFeature={vi.fn()} />);
+      fireEvent.click(screen.getByTestId('rdp-button'));
+      expect(mockOpenRemoteDesktop).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByText('Start Debian and continue'));
+      await waitFor(() => expect(mockOpenRemoteDesktop).toHaveBeenCalledWith('Debian', undefined));
+    });
+
+    it('shows honest agent-not-installed state', async () => {
+      vi.mocked(harborService.agentStatus).mockResolvedValue({
+        distro: 'Ubuntu', installed: false,
+      } as any);
+      render(<DistroCard distro={runningDistro} onOpenHarborFeature={vi.fn()} />);
+      await waitFor(() =>
+        expect(screen.getByTestId('harbor-agent-state-Ubuntu')).toHaveTextContent(/not installed yet/),
+      );
+    });
+  });
+});

@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-shell";
 import { wslService } from "../../services/wslService";
+import { APP_BRAND } from "../../constants/brand";
 import { useDistroStore } from "../../store/distroStore";
 import { useNotificationStore } from "../../store/notificationStore";
 import type { WslConf, GpuStatus, NvidiaContainerToolkitStatus } from "../../types/settings";
@@ -464,7 +465,7 @@ export function WslDistroSettings() {
 
                           {(!toolkitStatus.toolkitInstalled || !toolkitStatus.cdiSpecsExist) && (
                             <button
-                              onClick={() => open("https://github.com/octasoft-ltd/wsl-ui/blob/main/docs/TROUBLESHOOTING.md#gpu-containers")}
+                              onClick={() => open(`${APP_BRAND.troubleshootingUrl}#gpu-containers`)}
                               className="text-xs text-theme-accent-primary hover:text-theme-accent-secondary transition-colors"
                             >
                               {t('wslDistro.toolkitTroubleshootingLink')}

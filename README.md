@@ -7,11 +7,12 @@ system tray and disk mounting.
 Built with [Tauri](https://tauri.app/) (Rust) and [React](https://react.dev/)
 (TypeScript). Maintained by **Abdullah ([@aboudeif](https://github.com/aboudeif))**.
 
-![WSL Harbor distribution list](docs/screenshots/main-distro-list.png)
+![WSL Harbor distribution list with Harbor actions on each card](docs/screenshots/main-distro-list-en.png)
 
-*Screenshot: demo/mock data only - not a real machine. The interface is
-inherited from the upstream project (see Attribution below); a fresh
-screenshot from the current WSL Harbor build will replace it.*
+*Screenshot: demo/mock data only - not a real machine (labelled in the
+image). Current WSL Harbor build: anchor logo in the header and the
+Harbor feature actions directly on each distribution card. Arabic RTL:
+[main-distro-list-ar.png](docs/screenshots/main-distro-list-ar.png).*
 
 ## Attribution - based on WSL UI
 
@@ -30,8 +31,12 @@ not upstream.
 ## What changed in this fork
 
 - Renamed to **WSL Harbor** (package `wsl-harbor`, version reset to 1.0.0)
-  with a new harbor/anchor icon; all Octasoft branding assets removed, as
-  required by the upstream trademark policy.
+  with a new harbor/anchor icon. The upstream name/logo are removed from
+  the UI (header, About, help, rating prompt, all locales), installer and
+  screenshots; nominative attribution only (About page, NOTICE, CREDITS,
+  TRADEMARK), as required by the upstream trademark policy. A branding
+  guard test (`src/branding.test.ts`) fails CI if the old name/logo ever
+  returns to a UI surface.
 - **Telemetry removed completely**: the optional Aptabase analytics
   integration, its opt-in dialog, settings tab and strings are deleted.
   WSL Harbor collects no analytics.
@@ -48,8 +53,12 @@ WSL UI v0.21.0 unless noted in [CHANGELOG.md](CHANGELOG.md).
 
 ## Harbor (new in this fork)
 
-Beyond managing distributions themselves, the **Harbor** page manages what
-is *inside* a distribution: apps/packages (apt, dnf, pacman, zypper, apk,
+Beyond managing distributions themselves, Harbor manages what is
+*inside* a distribution — **directly from each distribution's card** on
+the main screen (apps, files, cleanup, users & permissions, monitoring,
+diagnostics buttons on the card open that feature preselected to that
+distribution; the card also shows whether the Harbor agent is installed
+there). The features are: apps/packages (apt, dnf, pacman, zypper, apk,
 snap, flatpak — preview before install/remove/update, essential packages
 protected), a file browser (copy/move/rename/compress, trash with undo,
 duplicates, preview/edit, drag-and-drop from Windows Explorer), cleanup
@@ -66,11 +75,12 @@ and asks before starting a stopped distribution. System-changing actions
 always show a confirmation first; root is used only for the actions that
 need it, after that confirmation.
 
-![WSL Harbor Harbor page](docs/screenshots/harbor-demo.png)
+![WSL Harbor Harbor page](docs/screenshots/harbor-demo-en.png)
 
 *Screenshot: demo/mock data only - not a real machine (labelled in the
 image). Captured from the current frontend with a mocked backend; see
-`scripts/demo-screenshot/`.*
+`scripts/demo-screenshot/`. Arabic RTL:
+[harbor-demo-ar.png](docs/screenshots/harbor-demo-ar.png).*
 
 ## Features
 
@@ -98,15 +108,15 @@ language.
 
 ## Download
 
-Latest release: **v1.0.2** - Windows x64 and ARM64 installers (NSIS `.exe`
+Latest release: **v1.0.3** - Windows x64 and ARM64 installers (NSIS `.exe`
 and MSI) plus `SHA256SUMS` on the
 [GitHub Releases](https://github.com/aboudeif/wsl-harbor/releases) page.
 
-- Windows x64 (most PCs), NSIS: [WSL.Harbor_1.0.2_x64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_x64-setup.exe)
-- Windows x64 (most PCs), MSI: [WSL.Harbor_1.0.2_x64_en-US.msi](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_x64_en-US.msi)
-- Windows ARM64, NSIS: [WSL.Harbor_1.0.2_arm64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_arm64-setup.exe)
-- Windows ARM64, MSI: [WSL.Harbor_1.0.2_arm64_en-US.msi](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/WSL.Harbor_1.0.2_arm64_en-US.msi)
-- Checksums: [SHA256SUMS](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.2/SHA256SUMS)
+- Windows x64 (most PCs), NSIS: [WSL.Harbor_1.0.3_x64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.3/WSL.Harbor_1.0.3_x64-setup.exe)
+- Windows x64 (most PCs), MSI: [WSL.Harbor_1.0.3_x64_en-US.msi](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.3/WSL.Harbor_1.0.3_x64_en-US.msi)
+- Windows ARM64, NSIS: [WSL.Harbor_1.0.3_arm64-setup.exe](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.3/WSL.Harbor_1.0.3_arm64-setup.exe)
+- Windows ARM64, MSI: [WSL.Harbor_1.0.3_arm64_en-US.msi](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.3/WSL.Harbor_1.0.3_arm64_en-US.msi)
+- Checksums: [SHA256SUMS](https://github.com/aboudeif/wsl-harbor/releases/download/v1.0.3/SHA256SUMS)
 
 ### Windows Defender / SmartScreen warnings (please read)
 
@@ -121,7 +131,7 @@ new unsigned binary, but do not take our word for it - verify first:
    `SHA256SUMS` from the same release.
 2. Verify the installer's SHA-256 matches `SHA256SUMS` before running it,
    for example in PowerShell:
-   `Get-FileHash .\WSL.Harbor_1.0.2_x64-setup.exe -Algorithm SHA256`
+   `Get-FileHash .\WSL.Harbor_1.0.3_x64-setup.exe -Algorithm SHA256`
    If the hash does **not** match, delete the file and do not install it.
 3. If Defender blocks the NSIS `.exe`, try the **MSI installer** for your
    architecture instead (links above) - it is a different binary and may
@@ -158,7 +168,9 @@ npm run tauri dev
 - [Security Policy](SECURITY.md)
 - [Code Signing Policy](docs/CODE_SIGNING.md)
 - [Changelog](CHANGELOG.md) - includes pre-fork upstream history
-- [Credits](CREDITS.md) / [NOTICE](NOTICE) / [TRADEMARK](TRADEMARK)
+- [Credits](CREDITS.md) / [NOTICE](NOTICE) / [TRADEMARK](TRADEMARK) /
+  [Third-Party Notices](THIRD_PARTY_NOTICES.md) /
+  [Legal Compliance Audit](docs/LEGAL_COMPLIANCE.md)
 
 ## Development
 

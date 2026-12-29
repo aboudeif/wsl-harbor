@@ -8,7 +8,9 @@ interface NoRdpDetectedDialogProps {
   onClose: () => void;
 }
 
-const BLOG_SERIES_URL = "https://wsl-ui.octasoft.co.uk/blog/series/wsl2-linux-desktop";
+import { APP_BRAND } from "../constants/brand";
+
+const REMOTE_GUIDE_URL = `${APP_BRAND.userGuideUrl}#remote-desktop-xrdp`;
 
 export function NoRdpDetectedDialog({
   isOpen,
@@ -68,7 +70,7 @@ export function NoRdpDetectedDialog({
 
           <div className="flex items-center justify-between gap-3">
             <a
-              href={BLOG_SERIES_URL}
+              href={REMOTE_GUIDE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-theme-accent-primary hover:underline"

@@ -5,11 +5,16 @@ import { DistroCard } from "./DistroCard";
 import { wslService } from "../services/wslService";
 import { CopyIcon, SourceIcon } from "./icons";
 import type { InstallSource } from "../types/distribution";
+import type { HarborTab } from "../constants/harbor";
 import { INSTALL_SOURCE_COLORS, INSTALL_SOURCE_NAMES } from "../types/distribution";
 
 type StatusFilter = "all" | "online" | "offline";
 
-export function DistroList() {
+export function DistroList({
+  onOpenHarborFeature,
+}: {
+  onOpenHarborFeature?: (distroName: string, tab: HarborTab) => void;
+}) {
   const { t } = useTranslation("dashboard");
   const { distributions, isLoading } = useDistroStore();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -315,7 +320,7 @@ export function DistroList() {
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {sortedDistributions.map((distro, index) => (
-            <DistroCard key={distro.name} distro={distro} index={index} />
+            <DistroCard key={distro.name} distro={distro} index={index}  onOpenHarborFeature={onOpenHarborFeature} />
           ))}
         </div>
       )}

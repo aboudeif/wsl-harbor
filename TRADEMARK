@@ -14,7 +14,12 @@ with the upstream trademark policy, this fork:
 1. Uses a different product name - **WSL Harbor**, not "WSL UI" or any
    confusingly similar name.
 2. Has removed/replaced all Octasoft branding, logos and icons with its own
-   harbor/anchor icon.
+   harbor/anchor icon — in the app/installer/window/tray icons, the in-UI
+   header, About page, help dialog, rating prompt, all UI locales, and
+   all screenshots/media in this repository. A branding guard test
+   (src/branding.test.ts) enforces this in CI, with a narrow allowlist
+   for nominative attribution (About credit line, README, NOTICE,
+   CREDITS.md and this file).
 3. Updates package names, window titles and documentation to the new name.
 4. Does **not** imply endorsement: WSL Harbor is not affiliated with,
    sponsored by, or endorsed by Octasoft Ltd, and Octasoft Ltd is not

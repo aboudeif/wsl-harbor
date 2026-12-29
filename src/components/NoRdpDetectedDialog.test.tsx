@@ -62,7 +62,7 @@ describe("NoRdpDetectedDialog", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("contains link to blog series with correct URL", () => {
+  it("contains link to the WSL Harbor user guide Remote section", () => {
     render(
       <NoRdpDetectedDialog isOpen={true} onClose={() => {}} />
     );
@@ -70,7 +70,7 @@ describe("NoRdpDetectedDialog", () => {
     const link = screen.getByRole("link", { name: /Learn how to set up a Linux desktop/i });
     expect(link).toHaveAttribute(
       "href",
-      "https://wsl-ui.octasoft.co.uk/blog/series/wsl2-linux-desktop"
+      "https://github.com/aboudeif/wsl-harbor/blob/main/docs/USER-GUIDE.md#remote-desktop-xrdp"
     );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");

@@ -17,29 +17,29 @@ describe('ReviewPromptDialog', () => {
   describe('visibility', () => {
     it('renders nothing when isOpen is false', () => {
       render(<ReviewPromptDialog {...defaultProps} isOpen={false} />);
-      expect(screen.queryByText('Finding WSL UI useful?')).not.toBeInTheDocument();
+      expect(screen.queryByText('Finding WSL Harbor useful?')).not.toBeInTheDocument();
     });
 
     it('renders dialog when isOpen is true', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
-      expect(screen.getByText('Finding WSL UI useful?')).toBeInTheDocument();
+      expect(screen.getByText('Finding WSL Harbor useful?')).toBeInTheDocument();
     });
   });
 
   describe('content', () => {
     it('displays the title', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
-      expect(screen.getByText('Finding WSL UI useful?')).toBeInTheDocument();
+      expect(screen.getByText('Finding WSL Harbor useful?')).toBeInTheDocument();
     });
 
     it('displays the description message', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
-      expect(screen.getByText(/A quick review helps others discover/)).toBeInTheDocument();
+      expect(screen.getByText(/A star on GitHub helps others discover/)).toBeInTheDocument();
     });
 
-    it('displays Leave a Review button', () => {
+    it('displays Star on GitHub button', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
-      expect(screen.getByText('Leave a Review')).toBeInTheDocument();
+      expect(screen.getByText('Star on GitHub')).toBeInTheDocument();
     });
 
     it('displays Maybe Later button', () => {
@@ -52,18 +52,18 @@ describe('ReviewPromptDialog', () => {
       expect(screen.getByText('No Thanks')).toBeInTheDocument();
     });
 
-    it('displays the app logo', () => {
+    it('displays the WSL Harbor anchor logo', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
-      const svg = document.querySelector('svg');
-      expect(svg).toBeInTheDocument();
-      expect(svg).toHaveAttribute('viewBox', '0 0 512 512');
+      const logo = screen.getByTestId('harbor-logo');
+      expect(logo).toBeInTheDocument();
+      expect(logo).toHaveAttribute('src', '/logo.svg');
     });
   });
 
   describe('interactions', () => {
-    it('calls onReview when Leave a Review button clicked', () => {
+    it('calls onReview when Star on GitHub button clicked', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
-      fireEvent.click(screen.getByText('Leave a Review'));
+      fireEvent.click(screen.getByText('Star on GitHub'));
       expect(defaultProps.onReview).toHaveBeenCalledTimes(1);
     });
 
@@ -101,7 +101,7 @@ describe('ReviewPromptDialog', () => {
     it('has semantic heading for title', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
       const heading = screen.getByRole('heading', { level: 3 });
-      expect(heading).toHaveTextContent('Finding WSL UI useful?');
+      expect(heading).toHaveTextContent('Finding WSL Harbor useful?');
     });
   });
 
@@ -111,7 +111,7 @@ describe('ReviewPromptDialog', () => {
       expect(screen.getByTestId('review-prompt-dialog')).toBeInTheDocument();
     });
 
-    it('has data-testid on Leave a Review button', () => {
+    it('has data-testid on Star on GitHub button', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
       expect(screen.getByTestId('review-leave-review-button')).toBeInTheDocument();
     });
@@ -146,7 +146,7 @@ describe('ReviewPromptDialog', () => {
       expect(content).toBeInTheDocument();
     });
 
-    it('Leave a Review button has primary styling', () => {
+    it('Star on GitHub button has primary styling', () => {
       render(<ReviewPromptDialog {...defaultProps} />);
       const button = screen.getByTestId('review-leave-review-button');
       expect(button).toHaveClass('bg-theme-accent-primary');

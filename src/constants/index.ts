@@ -8,7 +8,7 @@
 // ==================== Application Config ====================
 
 export const APP_CONFIG = {
-  APP_NAME: 'WSL UI',
+  APP_NAME: 'WSL Harbor',
   APP_DESCRIPTION: 'Manage your Linux distributions',
   REFRESH_INTERVAL_MS: 5000,
   DEBOUNCE_DELAY_MS: 300,

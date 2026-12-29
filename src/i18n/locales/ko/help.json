@@ -1,14 +1,14 @@
 {
   "title": "도움말 및 문서",
-  "subtitle": "WSL UI 사용 방법 알아보기",
+  "subtitle": "WSL Harbor 사용 방법 알아보기",
   "gettingStarted": {
     "title": "시작하기",
-    "whatIsWslUi": "WSL UI란?",
-    "whatIsWslUiText": "WSL UI는 Windows Subsystem for Linux(WSL) 배포판을 관리하기 위한 데스크톱 애플리케이션입니다. Linux 배포판의 시작, 중지, 생성, 구성 등 일반적인 WSL 작업에 대한 그래픽 인터페이스를 제공합니다.",
     "mainDashboard": "메인 대시보드",
     "mainDashboardText": "메인 뷰에는 설치된 모든 WSL 배포판이 카드로 표시됩니다. 각 카드에는 배포판 이름, 상태(온라인/오프라인), 디스크 사용량, 빠른 작업 버튼이 표시됩니다.",
     "quickActions": "빠른 작업",
-    "quickActionsText": "배포판 카드의 메뉴 버튼(점 세 개)을 클릭하면 터미널 열기, 파일 탐색기, IDE, 배포판 관리 등의 빠른 작업에 접근할 수 있습니다."
+    "quickActionsText": "배포판 카드의 메뉴 버튼(점 세 개)을 클릭하면 터미널 열기, 파일 탐색기, IDE, 배포판 관리 등의 빠른 작업에 접근할 수 있습니다.",
+    "whatIsHarbor": "WSL Harbor란?",
+    "whatIsHarborText": "WSL Harbor는 Windows Subsystem for Linux(WSL) 배포판을 관리하기 위한 데스크톱 애플리케이션입니다. Linux 배포판의 시작, 중지, 생성, 구성 등 일반적인 WSL 작업에 대한 그래픽 인터페이스를 제공합니다."
   },
   "distroManagement": {
     "title": "배포판 관리",
@@ -90,7 +90,7 @@
     "space": "Space",
     "spaceAction": "체크박스 선택/해제",
     "accessibility": "접근성",
-    "accessibilityText": "WSL UI는 화면 읽기 프로그램, 키보드 탐색을 지원하며 동작 줄이기에 대한 시스템 설정을 따릅니다."
+    "accessibilityText": "WSL Harbor는 화면 읽기 프로그램, 키보드 탐색을 지원하며 동작 줄이기에 대한 시스템 설정을 따릅니다."
   },
   "settingsOverview": {
     "title": "설정 개요",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "리소스 및 지원",
-    "wslUiWebsite": "WSL UI 웹사이트",
     "githubRepo": "GitHub 저장소",
     "reportIssue": "문제 보고",
-    "octasoftWebsite": "Octasoft Ltd 웹사이트",
-    "microsoftDocs": "Microsoft WSL 문서"
+    "microsoftDocs": "Microsoft WSL 문서",
+    "harborRepo": "WSL Harbor 웹사이트",
+    "userGuide": "User Guide"
   }
 }

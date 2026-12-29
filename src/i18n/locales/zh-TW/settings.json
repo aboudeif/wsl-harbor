@@ -471,12 +471,11 @@
     "save": "儲存"
   },
   "about": {
-    "title": "WSL UI",
+    "title": "WSL Harbor",
     "description": "一款用於管理 WSL 發行版的輕量級桌面應用程式。",
     "builtWith": "使用 Tauri、React 和 Rust 建置。",
     "website": "網站",
     "github": "GitHub",
-    "developedBy": "開發者",
     "license": {
       "title": "授權",
       "type": "GNU 通用公共授權條款 v3.0",
@@ -496,6 +495,11 @@
       "windowsVersion": "Windows 版本",
       "loading": "正在載入 WSL 資訊...",
       "wslGithub": "WSL GitHub"
-    }
+    },
+    "attributionTitle": "Attribution",
+    "attributionText": "WSL Harbor is a modified fork of WSL UI v0.21.0 by Octasoft Ltd, distributed under GPL-3.0-only. Original copyright and author rights are preserved (see NOTICE). WSL Harbor is not affiliated with, sponsored by, or endorsed by Octasoft Ltd.",
+    "attributionLink": "Upstream project (attribution)",
+    "sourceCode": "Source code (corresponding source)",
+    "attributionCopyright": "Copyright (C) 2026 Abdullah (aboudeif) and WSL Harbor contributors; original code Copyright (C) Octasoft Ltd and contributors."
   }
 }

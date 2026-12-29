@@ -15,6 +15,7 @@ import { DistroList } from "./components/DistroList";
 import { StatusBar } from "./components/StatusBar";
 import { SettingsPage } from "./components/SettingsPage";
 import { HarborPage } from "./components/harbor/HarborPage";
+import type { HarborTab } from "./constants/harbor";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { NotificationBanner } from "./components/NotificationBanner";
 import { PreflightBanner } from "./components/PreflightBanner";
@@ -37,6 +38,14 @@ function App() {
   const { checkPreflight, isReady: wslReady } = usePreflightStore();
   const { startupActionOutput, clearStartupActionOutput } = useActionsStore();
   const [currentPage, setCurrentPage] = useState<AppPage>("main");
+  const [harborTarget, setHarborTarget] = useState<{
+    distro?: string;
+    tab?: HarborTab;
+  }>({});
+  const openHarbor = useCallback((distro?: string, tab?: HarborTab) => {
+    setHarborTarget({ distro, tab });
+    setCurrentPage("harbor");
+  }, []);
   const [showForceRestartConfirm, setShowForceRestartConfirm] = useState(false);
   const [showCloseDialog, setShowCloseDialog] = useState(false);
   const {
@@ -176,9 +185,14 @@ function App() {
         <div className="flex flex-col h-screen">
           <Header
             onOpenSettings={() => setCurrentPage("settings")}
-            onOpenHarbor={() => setCurrentPage("harbor")}
+            onOpenHarbor={() => openHarbor()}
           />
-          <HarborPage onBack={() => setCurrentPage("main")} />
+          <HarborPage
+            key={`${harborTarget.distro ?? ""}:${harborTarget.tab ?? ""}`}
+            onBack={() => setCurrentPage("main")}
+            initialDistro={harborTarget.distro}
+            initialTab={harborTarget.tab}
+          />
           <StatusBar />
         </div>
         <CloseActionDialog
@@ -251,7 +265,7 @@ function App() {
   return (
     <ErrorBoundary>
       <div className="flex flex-col h-screen">
-        <Header onOpenSettings={() => setCurrentPage("settings")} onOpenHarbor={() => setCurrentPage("harbor")} />
+        <Header onOpenSettings={() => setCurrentPage("settings")} onOpenHarbor={() => openHarbor()} />
         <main ref={mainContentRef} className="flex-1 overflow-auto px-6 pb-4">
           {/* WSL Preflight Banner - shows when WSL is not installed/configured */}
           <PreflightBanner />
@@ -293,7 +307,7 @@ function App() {
               onDismiss={() => removeNotification(notification.id)}
             />
           ))}
-          <DistroList />
+          <DistroList onOpenHarborFeature={(distro, tab) => openHarbor(distro, tab)} />
         </main>
         <StatusBar />
 

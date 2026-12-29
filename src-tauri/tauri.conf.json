@@ -33,9 +33,14 @@
       "nsis",
       "msi"
     ],
-    "resources": [
-      "resources/*"
-    ],
+    "resources": {
+      "resources/*": "resources/",
+      "../LICENSE": "legal/LICENSE",
+      "../NOTICE": "legal/NOTICE",
+      "../CREDITS.md": "legal/CREDITS.md",
+      "../TRADEMARK": "legal/TRADEMARK",
+      "../THIRD_PARTY_NOTICES.md": "legal/THIRD_PARTY_NOTICES.md"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/64x64.png",
@@ -69,5 +74,5 @@
     "license": "GPL-3.0-only",
     "licenseFile": "../LICENSE"
   },
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

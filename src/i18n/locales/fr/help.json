@@ -1,14 +1,14 @@
 {
   "title": "Aide et documentation",
-  "subtitle": "Apprenez à utiliser WSL UI",
+  "subtitle": "Apprenez à utiliser WSL Harbor",
   "gettingStarted": {
     "title": "Premiers pas",
-    "whatIsWslUi": "Qu'est-ce que WSL UI ?",
-    "whatIsWslUiText": "WSL UI est une application de bureau pour gérer les distributions Windows Subsystem for Linux (WSL). Elle fournit une interface graphique pour les opérations WSL courantes comme démarrer, arrêter, créer et configurer les distributions Linux.",
     "mainDashboard": "Tableau de bord principal",
     "mainDashboardText": "La vue principale affiche toutes vos distributions WSL installées sous forme de cartes. Chaque carte affiche le nom de la distribution, l'état (en ligne/hors ligne), l'utilisation du disque et les boutons d'actions rapides.",
     "quickActions": "Actions rapides",
-    "quickActionsText": "Cliquez sur le bouton de menu (trois points) sur n'importe quelle carte de distribution pour accéder aux actions rapides comme ouvrir un terminal, l'explorateur de fichiers, l'IDE ou gérer la distribution."
+    "quickActionsText": "Cliquez sur le bouton de menu (trois points) sur n'importe quelle carte de distribution pour accéder aux actions rapides comme ouvrir un terminal, l'explorateur de fichiers, l'IDE ou gérer la distribution.",
+    "whatIsHarbor": "Qu'est-ce que WSL Harbor ?",
+    "whatIsHarborText": "WSL Harbor est une application de bureau pour gérer les distributions Windows Subsystem for Linux (WSL). Elle fournit une interface graphique pour les opérations WSL courantes comme démarrer, arrêter, créer et configurer les distributions Linux."
   },
   "distroManagement": {
     "title": "Gestion des distributions",
@@ -90,7 +90,7 @@
     "space": "Espace",
     "spaceAction": "Cocher/décocher la case",
     "accessibility": "Accessibilité",
-    "accessibilityText": "WSL UI est compatible avec les lecteurs d'écran, la navigation au clavier et respecte les préférences système pour les animations réduites."
+    "accessibilityText": "WSL Harbor est compatible avec les lecteurs d'écran, la navigation au clavier et respecte les préférences système pour les animations réduites."
   },
   "settingsOverview": {
     "title": "Aperçu des paramètres",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Ressources et support",
-    "wslUiWebsite": "Site web WSL UI",
     "githubRepo": "Dépôt GitHub",
     "reportIssue": "Signaler un problème",
-    "octasoftWebsite": "Site web Octasoft Ltd",
-    "microsoftDocs": "Documentation WSL Microsoft"
+    "microsoftDocs": "Documentation WSL Microsoft",
+    "harborRepo": "Site web WSL Harbor",
+    "userGuide": "User Guide"
   }
 }

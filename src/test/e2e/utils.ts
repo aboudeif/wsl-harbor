@@ -1,5 +1,5 @@
 /**
- * E2E Test Utilities for WSL UI
+ * E2E Test Utilities for WSL Harbor
  *
  * These utilities help interact with the Tauri application during E2E tests.
  * They provide helpers for common operations like resetting state, waiting for
@@ -720,7 +720,7 @@ export async function waitForDialog(selector: string = '[role="dialog"]', timeou
 
 /** Switch to the primary application WebView. */
 export async function switchToMainWindow(): Promise<void> {
-  await switchToWindowByTitle("WSL UI");
+  await switchToWindowByTitle("WSL Harbor");
 }
 
 /** Request native main-window focus before opening or dismissing a popup. */
@@ -736,7 +736,7 @@ export async function focusMainWindow(): Promise<void> {
 
 /** Switch to the persistent Quick Actions popup WebView. */
 export async function switchToQuickActionsPopup(): Promise<void> {
-  await switchToWindowByTitle("WSL UI Popup");
+  await switchToWindowByTitle("WSL Harbor Popup");
 }
 
 /** Verify the persistent popup is natively hidden, not whether its retained DOM exists. */

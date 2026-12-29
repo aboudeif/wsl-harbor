@@ -8,10 +8,23 @@ This product is a fork of WSL UI v0.21.0:
 WSL UI is licensed under the GNU General Public License v3.0. WSL Harbor is
 distributed under GPL-3.0-only; see the LICENSE file. All original copyright
 notices and author rights of Octasoft Ltd and the WSL UI contributors are
-preserved. Modifications in this fork (rebranding to WSL Harbor, new icon,
-telemetry and upstream update-channel removal, packaging/release changes and
-documentation updates, starting 2026-12-28) are the responsibility of the
-WSL Harbor maintainers.
+preserved. This is a modified version of the upstream program. Modifications in
+this fork (rebranding to WSL Harbor, new icon, telemetry and upstream
+update-channel removal, packaging/release changes, the Harbor features
+and in-distro harbor-agent, and documentation updates) were made by
+Abdullah (aboudeif) and WSL Harbor contributors starting 2026-12-28,
+with further modifications on 2026-12-29 (in-UI rebrand completion,
+Harbor actions on each distribution card, legal notices in the
+installers); see CHANGELOG.md for the dated, per-release list of
+changes. The modifications are the responsibility of the WSL Harbor
+maintainers, not of Octasoft Ltd.
+
+The corresponding source code for every distributed binary release is
+the public repository https://github.com/aboudeif/wsl-harbor at the
+release tag (for example .../tree/v1.0.3 for the v1.0.3 installers).
+LICENSE, this NOTICE, CREDITS.md, TRADEMARK and
+THIRD_PARTY_NOTICES.md are also bundled inside the installers under
+the legal/ folder.
 
 "WSL UI" and "Octasoft" are trademarks of Octasoft Ltd (see TRADEMARK).
 WSL Harbor is not affiliated with, sponsored by, or endorsed by Octasoft Ltd.

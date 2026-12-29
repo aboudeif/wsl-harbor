@@ -1,14 +1,14 @@
 {
   "title": "Pomoc i dokumentacja",
-  "subtitle": "Dowiedz się, jak korzystać z WSL UI",
+  "subtitle": "Dowiedz się, jak korzystać z WSL Harbor",
   "gettingStarted": {
     "title": "Rozpoczęcie pracy",
-    "whatIsWslUi": "Czym jest WSL UI?",
-    "whatIsWslUiText": "WSL UI to aplikacja desktopowa do zarządzania dystrybucjami Windows Subsystem for Linux (WSL). Zapewnia interfejs graficzny do typowych operacji WSL, takich jak uruchamianie, zatrzymywanie, tworzenie i konfigurowanie dystrybucji Linuksa.",
     "mainDashboard": "Panel główny",
     "mainDashboardText": "Widok główny pokazuje wszystkie zainstalowane dystrybucje WSL jako karty. Każda karta wyświetla nazwę dystrybucji, status (online/offline), użycie dysku i przyciski szybkich akcji.",
     "quickActions": "Szybkie akcje",
-    "quickActionsText": "Kliknij przycisk menu (trzy kropki) na karcie dowolnej dystrybucji, aby uzyskać dostęp do szybkich akcji, takich jak otwieranie terminala, eksploratora plików, IDE lub zarządzanie dystrybucją."
+    "quickActionsText": "Kliknij przycisk menu (trzy kropki) na karcie dowolnej dystrybucji, aby uzyskać dostęp do szybkich akcji, takich jak otwieranie terminala, eksploratora plików, IDE lub zarządzanie dystrybucją.",
+    "whatIsHarbor": "Czym jest WSL Harbor?",
+    "whatIsHarborText": "WSL Harbor to aplikacja desktopowa do zarządzania dystrybucjami Windows Subsystem for Linux (WSL). Zapewnia interfejs graficzny do typowych operacji WSL, takich jak uruchamianie, zatrzymywanie, tworzenie i konfigurowanie dystrybucji Linuksa."
   },
   "distroManagement": {
     "title": "Zarządzanie dystrybucjami",
@@ -90,7 +90,7 @@
     "space": "Spacja",
     "spaceAction": "Przełącz pole wyboru",
     "accessibility": "Dostępność",
-    "accessibilityText": "WSL UI obsługuje czytniki ekranu, nawigację klawiaturową i respektuje preferencje systemowe dotyczące ograniczonego ruchu."
+    "accessibilityText": "WSL Harbor obsługuje czytniki ekranu, nawigację klawiaturową i respektuje preferencje systemowe dotyczące ograniczonego ruchu."
   },
   "settingsOverview": {
     "title": "Przegląd ustawień",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "Zasoby i wsparcie",
-    "wslUiWebsite": "Strona WSL UI",
     "githubRepo": "Repozytorium GitHub",
     "reportIssue": "Zgłoś problem",
-    "octasoftWebsite": "Strona Octasoft Ltd",
-    "microsoftDocs": "Dokumentacja Microsoft WSL"
+    "microsoftDocs": "Dokumentacja Microsoft WSL",
+    "harborRepo": "Strona WSL Harbor",
+    "userGuide": "User Guide"
   }
 }

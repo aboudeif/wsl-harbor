@@ -26,7 +26,9 @@ A complete guide to managing your WSL distributions with WSL Harbor.
 
 The main dashboard shows all your WSL distributions at a glance.
 
-![Main Dashboard](screenshots/main-distro-list.png)
+![Main Dashboard with Harbor actions on each card](screenshots/main-distro-list-en.png)
+
+*Screenshot: demo/mock data only - not a real machine (labelled in the image).*
 
 Each distribution card displays:
 - **Name** and Linux distribution info
@@ -34,12 +36,19 @@ Each distribution card displays:
 - **WSL version** - WSL 1 or WSL 2
 - **Resource usage** - CPU, memory, and disk when running
 - **Source badge** - How the distribution was installed (Store, Container, Import, etc.)
+- **Harbor tools** - Apps, files, cleanup, users & permissions, monitoring
+  and diagnostics buttons for *this* distribution, directly on its card,
+  plus whether the Harbor agent is installed there. Opening one goes
+  straight to that feature for that distribution. If the distribution is
+  stopped, WSL Harbor asks for confirmation before starting it — nothing
+  (Harbor features, terminal, Remote Desktop) starts a stopped
+  distribution silently, and the Harbor agent is installed only with
+  your consent.
 
 ### Filtering Distributions
 
 Use the filter bar to find specific distributions:
 
-![Distribution Filters](screenshots/main-distro-filters.png)
 
 - **Status** - Show only running or stopped distributions
 - **Source** - Filter by installation method
@@ -77,7 +86,6 @@ The header toolbar at the top of the window provides the primary actions:
 
 Right-click any distribution or use the menu button to access quick actions:
 
-![Quick Actions Menu](screenshots/menu-quick-actions.png)
 
 - **Open Terminal** - Launch a terminal session
 - **Open Remote Desktop** - Connect via xrdp (only shown when xrdp is detected — see [Remote Desktop](#remote-desktop-xrdp))
@@ -92,7 +100,6 @@ Right-click any distribution or use the menu button to access quick actions:
 
 Advanced management options are in the Manage submenu:
 
-![Manage Submenu](screenshots/menu-manage-submenu.png)
 
 - **Move** - Relocate to a different drive
 - **Resize Disk** - Expand the virtual disk
@@ -106,7 +113,6 @@ Advanced management options are in the Manage submenu:
 
 Reclaim unused disk space from a distribution's virtual disk (VHDX):
 
-![Compact Disk Dialog](screenshots/dialog-compact-disk.png)
 
 This operation performs three steps automatically:
 1. **fstrim** - Zeros unused blocks inside the Linux filesystem
@@ -125,7 +131,6 @@ After completion, a notification shows how much space was reclaimed.
 
 View detailed information about any distribution:
 
-![Distribution Info](screenshots/dialog-distro-info.png)
 
 Shows installation location, creation date, disk size, and more.
 
@@ -138,13 +143,13 @@ If a distribution is running `xrdp`, WSL Harbor exposes a **Remote Desktop** but
 ### How it works
 
 - The app reads `/etc/xrdp/xrdp.ini` inside each distribution to discover the listening port (defaults to 3390 in the bundled setup scripts).
-- The Remote Desktop button is only enabled when xrdp is detected — distros without xrdp don't show the button.
+- The Remote Desktop button is always on the card; if xrdp is not detected in the distribution, a dialog explains how to set it up. If the distribution is stopped, you are asked to confirm before it is started.
 - Clicking it launches Windows' `mstsc.exe` against `localhost:<port>`.
 - If WSL idle timeouts are not configured in `.wslconfig`, the app also opens a small keep-alive terminal in the distro so the RDP session does not disconnect after WSL's default 15s idle shutdown. You can close that terminal once you're done with RDP.
 
 ### No xrdp detected
 
-If you click Remote Desktop on a distro where xrdp can't be found, you'll see a dialog pointing to the [WSL2 Linux Desktop blog series](https://github.com/aboudeif/wsl-harbor/blog/series/wsl2-linux-desktop) and a reminder to use the bundled setup scripts (see [Linux Desktop Setup Scripts](#linux-desktop-setup-scripts)).
+If you click Remote Desktop on a distro where xrdp can't be found, you'll see a dialog pointing back to this section and a reminder to use the bundled setup scripts (see [Linux Desktop Setup Scripts](#linux-desktop-setup-scripts)).
 
 ### Multi-distro port conflicts
 
@@ -205,18 +210,18 @@ Add your own rootfs download URLs with optional checksum verification.
 
 If you start from a vanilla distro install and want a full Linux desktop over RDP, use the distro-specific scripts in `scripts/`.
 
-| Distro | Script | Matching Blog Guide |
-|---|---|---|
-| Ubuntu | `scripts/wsl2-ubuntu-desktop-xrdp.sh` | [wsl2-ubuntu-desktop-xrdp](https://github.com/aboudeif/wsl-harbor/blog/wsl2-ubuntu-desktop-xrdp) |
-| Fedora | `scripts/wsl2-fedora-desktop-xrdp.sh` | [wsl2-fedora-desktop-xrdp](https://github.com/aboudeif/wsl-harbor/blog/wsl2-fedora-desktop-xrdp) |
-| Kali | `scripts/wsl2-kali-desktop-winkex.sh` | [wsl2-kali-desktop-winkex](https://github.com/aboudeif/wsl-harbor/blog/wsl2-kali-desktop-winkex) |
-| Arch | `scripts/wsl2-arch-desktop-xrdp.sh` | [wsl2-arch-desktop-xrdp](https://github.com/aboudeif/wsl-harbor/blog/wsl2-arch-desktop-xrdp) |
-| openSUSE | `scripts/wsl2-opensuse-desktop-xrdp.sh` | [wsl2-opensuse-desktop-xrdp](https://github.com/aboudeif/wsl-harbor/blog/wsl2-opensuse-desktop-xrdp) |
+| Distro | Script |
+|---|---|
+| Ubuntu | `scripts/wsl2-ubuntu-desktop-xrdp.sh` |
+| Fedora | `scripts/wsl2-fedora-desktop-xrdp.sh` |
+| Kali | `scripts/wsl2-kali-desktop-winkex.sh` |
+| Arch | `scripts/wsl2-arch-desktop-xrdp.sh` |
+| openSUSE | `scripts/wsl2-opensuse-desktop-xrdp.sh` |
 
 Run the script inside the target distro shell as your normal Linux user:
 
 ```bash
-bash /path/to/wsl2-ui/scripts/wsl2-ubuntu-desktop-xrdp.sh
+bash /path/to/wsl-harbor/scripts/wsl2-ubuntu-desktop-xrdp.sh
 ```
 
 Each script includes:
@@ -227,7 +232,7 @@ Each script includes:
 - Reminder for `.wslconfig` idle-timeout settings needed for stable RDP sessions
 
 For common fixes after setup (black screen, auth failures, port conflicts), see:
-- [WSL2 Desktop Troubleshooting](https://github.com/aboudeif/wsl-harbor/blog/wsl2-gui-troubleshooting)
+- [Troubleshooting guide](TROUBLESHOOTING.md) (RDP Issues #9 and #10)
 
 ---
 ## Backup and Restore
@@ -244,7 +249,6 @@ Export any distribution to a `.tar` archive for backup or sharing:
 
 Restore a distribution from a backup:
 
-![Import Dialog](screenshots/dialog-import.png)
 
 1. Click **Import** in the header
 2. Select your `.tar` file
@@ -254,7 +258,6 @@ Restore a distribution from a backup:
 
 Duplicate an existing distribution:
 
-![Clone Dialog](screenshots/dialog-clone.png)
 
 ---
 
@@ -262,7 +265,6 @@ Duplicate an existing distribution:
 
 Create reusable commands that run inside your distributions.
 
-![Custom Actions Settings](screenshots/settings-custom-actions.png)
 
 ### Creating Actions
 
@@ -324,13 +326,11 @@ Access settings from the gear icon in the header.
 
 ### Application Settings
 
-![Application Settings](screenshots/settings-app.png)
 
 Configure your preferred terminal and IDE, startup behavior, and system tray options.
 
 ### WSL Global Settings
 
-![WSL Global Settings](screenshots/settings-wsl-global.png)
 
 Edit `.wslconfig` settings that apply to all distributions:
 - Memory and CPU limits
@@ -361,7 +361,6 @@ Two toggles below the networking mode (require **Windows 11 22H2 or later**):
 
 ### Per-Distribution Settings
 
-![Distribution Settings](screenshots/settings-wsl-distro.png)
 
 Edit `wsl.conf` settings for individual distributions:
 - Automount options
@@ -371,7 +370,6 @@ Edit `wsl.conf` settings for individual distributions:
 
 ### Remote Sources
 
-![Remote Sources](screenshots/settings-sources.png)
 
 Manage distribution catalogs:
 - Microsoft Store entries
@@ -401,7 +399,6 @@ The panel also offers one-click **Suggested sources** for common community manif
 
 ### Disk Mounting
 
-![Disk Mount Panel](screenshots/panel-disk-mount.png)
 
 Mount VHD files or physical disks into WSL.
 
@@ -428,7 +425,6 @@ WSL Harbor includes 17 built-in themes with full customization support.
 
 ### Built-in Themes
 
-![Appearance Settings](screenshots/settings-appearance.png)
 
 **Dark Themes:** Mission Control, Obsidian, Cobalt, Dracula, Nord, Solarized Dark, Monokai, GitHub Dark
 
@@ -440,7 +436,6 @@ WSL Harbor includes 17 built-in themes with full customization support.
 
 ### Theme Example
 
-![Dracula Theme](screenshots/theme-dracula.png)
 *Dracula - Purple/pink vampire theme*
 
 ### Custom Theme Editor

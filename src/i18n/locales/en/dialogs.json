@@ -100,11 +100,11 @@
     "learnMore": "Learn how to set up a Linux desktop"
   },
   "review": {
-    "title": "Finding WSL UI useful?",
-    "description": "A quick review helps others discover this tool and keeps the project going. It only takes 30 seconds.",
+    "title": "Finding WSL Harbor useful?",
+    "description": "A star on GitHub helps others discover this tool and keeps the project going. It only takes a few seconds.",
     "noThanks": "No Thanks",
     "maybeLater": "Maybe Later",
-    "leaveReview": "Leave a Review"
+    "leaveReview": "Star on GitHub"
   },
   "move": {
     "title": "Move \"{{name}}\"",

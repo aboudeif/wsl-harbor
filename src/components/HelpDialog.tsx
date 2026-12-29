@@ -22,6 +22,8 @@ import {
 } from "./icons";
 import { getVersion } from "@tauri-apps/api/app";
 import { open } from "@tauri-apps/plugin-shell";
+import { APP_BRAND } from "../constants/brand";
+import { HarborLogo } from "./HarborLogo";
 
 interface HelpDialogProps {
   onClose: () => void;
@@ -141,8 +143,8 @@ export function HelpDialog({ onClose }: HelpDialogProps) {
               icon={<PlayIcon size="md" />}
               defaultOpen={true}
             >
-              <HelpItem title={t('gettingStarted.whatIsWslUi')}>
-                {t('gettingStarted.whatIsWslUiText')}
+              <HelpItem title={t('gettingStarted.whatIsHarbor')}>
+                {t('gettingStarted.whatIsHarborText')}
               </HelpItem>
               <HelpItem title={t('gettingStarted.mainDashboard')}>
                 {t('gettingStarted.mainDashboardText')}
@@ -364,7 +366,7 @@ export function HelpDialog({ onClose }: HelpDialogProps) {
               </HelpItem>
               <div className="mt-3 pt-3 border-t border-theme-border-secondary/30">
                 <button
-                  onClick={() => open("https://wsl-ui.octasoft.co.uk/docs/troubleshooting")}
+                  onClick={() => open(APP_BRAND.troubleshootingUrl)}
                   className="flex items-center gap-2 text-theme-accent-primary hover:underline"
                 >
                   <ExternalLinkIcon size="sm" />
@@ -380,35 +382,28 @@ export function HelpDialog({ onClose }: HelpDialogProps) {
             >
               <div className="space-y-3">
                 <button
-                  onClick={() => open("https://wsl-ui.octasoft.co.uk")}
+                  onClick={() => open(APP_BRAND.repoUrl)}
                   className="flex items-center gap-2 text-theme-accent-primary hover:underline"
                 >
                   <ExternalLinkIcon size="sm" />
-                  {t('resources.wslUiWebsite')}
+                  {t('resources.harborRepo')}
                 </button>
                 <button
-                  onClick={() => open("https://github.com/octasoft-ltd/wsl-ui")}
-                  className="flex items-center gap-2 text-theme-accent-primary hover:underline"
-                >
-                  <ExternalLinkIcon size="sm" />
-                  {t('resources.githubRepo')}
-                </button>
-                <button
-                  onClick={() => open("https://github.com/octasoft-ltd/wsl-ui/issues")}
+                  onClick={() => open(APP_BRAND.issuesUrl)}
                   className="flex items-center gap-2 text-theme-accent-primary hover:underline"
                 >
                   <ExternalLinkIcon size="sm" />
                   {t('resources.reportIssue')}
                 </button>
                 <button
-                  onClick={() => open("https://www.octasoft.co.uk")}
+                  onClick={() => open(APP_BRAND.userGuideUrl)}
                   className="flex items-center gap-2 text-theme-accent-primary hover:underline"
                 >
                   <ExternalLinkIcon size="sm" />
-                  {t('resources.octasoftWebsite')}
+                  {t('resources.userGuide')}
                 </button>
                 <button
-                  onClick={() => open("https://docs.microsoft.com/en-us/windows/wsl/")}
+                  onClick={() => open(APP_BRAND.microsoftWslDocsUrl)}
                   className="flex items-center gap-2 text-theme-accent-primary hover:underline"
                 >
                   <ExternalLinkIcon size="sm" />
@@ -421,7 +416,10 @@ export function HelpDialog({ onClose }: HelpDialogProps) {
           {/* Footer */}
           <div className="flex items-center justify-between p-4 border-t border-theme-border-secondary bg-theme-bg-tertiary/30">
             <span className="text-xs text-theme-text-tertiary">
-              WSL UI {appVersion && `v${appVersion}`}
+              <span className="inline-flex items-center gap-2">
+                <HarborLogo size={16} />
+                <span dir="ltr">{APP_BRAND.name}</span> {appVersion && `v${appVersion}`}
+              </span>
             </span>
             <button
               onClick={onClose}

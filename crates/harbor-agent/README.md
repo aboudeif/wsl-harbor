@@ -11,8 +11,8 @@ One request per line, one response per line:
 
 ```json
 {"id":1,"method":"packages.list","params":{"manager":"apt"},"confirm":false,"confirmRoot":false}
-{"id":1,"ok":true,"agentVersion":"1.0.2","protocol":1,"result":{...}}
-{"id":1,"ok":false,"agentVersion":"1.0.2","protocol":1,"error":{"code":"refused","message":"..."}}
+{"id":1,"ok":true,"agentVersion":"1.0.3","protocol":1,"result":{...}}
+{"id":1,"ok":false,"agentVersion":"1.0.3","protocol":1,"error":{"code":"refused","message":"..."}}
 ```
 
 The agent speaks the frontend contract directly (`src/types/harbor.ts`):

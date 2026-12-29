@@ -1,14 +1,14 @@
 {
   "title": "說明與文件",
-  "subtitle": "了解如何使用 WSL UI",
+  "subtitle": "了解如何使用 WSL Harbor",
   "gettingStarted": {
     "title": "入門",
-    "whatIsWslUi": "什麼是 WSL UI？",
-    "whatIsWslUiText": "WSL UI 是一款用於管理適用於 Linux 的 Windows 子系統 (WSL) 發行版的桌面應用程式。它為常見的 WSL 操作（如啟動、停止、建立和設定 Linux 發行版）提供了圖形介面。",
     "mainDashboard": "主儀表板",
     "mainDashboardText": "主檢視以卡片形式顯示所有已安裝的 WSL 發行版。每張卡片顯示發行版名稱、狀態（線上/離線）、磁碟使用量和快捷操作按鈕。",
     "quickActions": "快捷操作",
-    "quickActionsText": "點擊任意發行版卡片上的選單按鈕（三個點）即可存取快捷操作，如開啟終端、檔案總管、IDE 或管理發行版。"
+    "quickActionsText": "點擊任意發行版卡片上的選單按鈕（三個點）即可存取快捷操作，如開啟終端、檔案總管、IDE 或管理發行版。",
+    "whatIsHarbor": "什麼是 WSL Harbor？",
+    "whatIsHarborText": "WSL Harbor 是一款用於管理適用於 Linux 的 Windows 子系統 (WSL) 發行版的桌面應用程式。它為常見的 WSL 操作（如啟動、停止、建立和設定 Linux 發行版）提供了圖形介面。"
   },
   "distroManagement": {
     "title": "發行版管理",
@@ -90,7 +90,7 @@
     "space": "Space",
     "spaceAction": "切換核取方塊",
     "accessibility": "無障礙",
-    "accessibilityText": "WSL UI 支援螢幕朗讀程式、鍵盤導覽，並遵循系統減少動態效果的偏好設定。"
+    "accessibilityText": "WSL Harbor 支援螢幕朗讀程式、鍵盤導覽，並遵循系統減少動態效果的偏好設定。"
   },
   "settingsOverview": {
     "title": "設定概觀",
@@ -125,10 +125,10 @@
   },
   "resources": {
     "title": "資源與支援",
-    "wslUiWebsite": "WSL UI 網站",
     "githubRepo": "GitHub 儲存庫",
     "reportIssue": "回報問題",
-    "octasoftWebsite": "Octasoft Ltd 網站",
-    "microsoftDocs": "Microsoft WSL 文件"
+    "microsoftDocs": "Microsoft WSL 文件",
+    "harborRepo": "WSL Harbor 網站",
+    "userGuide": "User Guide"
   }
 }
